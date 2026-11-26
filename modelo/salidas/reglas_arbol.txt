@@ -1,0 +1,17 @@
+Reglas del árbol (valores numéricos estandarizados; clase 1 = no asiste)
+
+|--- carrera_Psicología <= 0.50
+|   |--- modalidad_Presencial <= 0.50
+|   |   |--- weights: [256.79, 200.30] class: 0
+|   |--- modalidad_Presencial >  0.50
+|   |   |--- weights: [324.66, 436.28] class: 1
+|--- carrera_Psicología >  0.50
+|   |--- mes <= -0.36
+|   |   |--- weights: [31.18, 27.44] class: 0
+|   |--- mes >  -0.36
+|   |   |--- weights: [62.36, 10.98] class: 0
+
+Importancia de las variables:
+  carrera_Psicología: 0.428
+  modalidad_Presencial: 0.350
+  mes: 0.222

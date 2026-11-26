@@ -17,8 +17,9 @@ App móvil para **solicitar, agendar, registrar y dar seguimiento a las tutoría
 
 ```
 siat/
-├─ app/        App móvil en Flutter (pantalla "Mis tutorías" con estados de carga, error y vacío)
-├─ backend/    API REST en FastAPI: tutorías y endpoint de predicción
+├─ app/        App móvil en Flutter para el estudiante (pantalla "Mis tutorías")
+├─ web/        Web en Flutter Web para el docente (a cargo de Angel; ver docs/api.md)
+├─ backend/    API REST en FastAPI + base de datos (SQLite ahora, PostgreSQL al desplegar)
 ├─ modelo/     Datos, notebook de EDA, script de entrenamiento y modelo entrenado
 └─ docs/       Arquitectura, modelo de IA y evidencias (videos y capturas)
 ```
@@ -63,12 +64,26 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 Abre <http://localhost:8000/docs> para probar la API desde el navegador.
 
+La primera vez crea la base de datos `backend/siat.db` (SQLite) con usuarios y tutorías de prueba.
+
 | Método | Ruta | Qué hace |
 |---|---|---|
-| GET | `/salud` | Comprueba que la API y el modelo estén cargados |
-| GET | `/tutorias?estudiante_id=EST-001` | Tutorías del estudiante con su riesgo de inasistencia |
-| GET | `/tutorias/{id}` | Detalle de una tutoría |
-| POST | `/prediccion` | Recibe los datos de una cita y devuelve la probabilidad de inasistencia |
+| POST | `/auth/login` | Entrada con el correo institucional (HU-01) |
+| GET / POST | `/horarios` | Ver y publicar horarios de tutoría (HU-02) |
+| POST | `/tutorias` | El estudiante solicita una tutoría (HU-03) |
+| GET | `/estudiantes/{id}/tutorias` | Tutorías del estudiante (app móvil) |
+| GET | `/docentes/{id}/agenda` | Agenda del docente con el **riesgo calculado por la IA** (web) |
+| PATCH | `/tutorias/{id}/estado` | Aceptar, rechazar o reprogramar; al aceptar se ejecuta el modelo (HU-04) |
+| PATCH | `/tutorias/{id}/asistencia` | Registrar asistencia y resumen (HU-05) |
+| POST | `/prediccion` | Prueba manual del modelo |
+
+El detalle de cada endpoint, los usuarios de prueba y el flujo están en [docs/api.md](docs/api.md).
+
+Pruebas del backend:
+
+```bash
+cd backend && pytest -q
+```
 
 ### 3. Correr la app
 
@@ -111,11 +126,12 @@ cd app && flutter test
 
 ## Modelo de IA (resumen)
 
-- **Tarea:** clasificación binaria, asiste o no asiste. La app muestra la probabilidad como "riesgo bajo, medio o alto".
+- **Tarea:** clasificación binaria, asiste o no asiste. El docente ve la probabilidad como riesgo bajo, medio o alto.
 - **Datos:** 1.525 solicitudes de tutoría (abril a octubre de 2026), **simuladas** con las reglas del SRS mientras llegan los datos reales.
-- **Modelo:** regresión logística con `class_weight="balanced"`, dentro de un `Pipeline` de scikit-learn que repite la limpieza del EDA.
+- **Modelo:** **árbol de decisión** con `class_weight="balanced"` y profundidad elegida con `GridSearchCV`, dentro de un `Pipeline` de scikit-learn que repite la limpieza del EDA. Se compara con una regresión logística como referencia.
 - **Métrica:** F1 y AUC de la clase "no asiste". La exactitud no sirve porque el 82 % sí asiste.
-- **Resultado actual:** AUC 0,64 en prueba y 0,55 en validación cruzada. La meta para la semana 14 es AUC ≥ [0,75] con datos reales.
+- **Resultado actual:** AUC 0,58 en prueba y 0,58 en validación cruzada (la logística da 0,55 en validación cruzada). La meta para la semana 14 es AUC ≥ [0,75] con datos reales.
+- **Cuándo se ejecuta:** cuando el docente acepta o reprograma una tutoría. El resultado se guarda en la tabla `prediccion`.
 
 Detalle completo en [docs/modelo-ia.md](docs/modelo-ia.md).
 
@@ -125,6 +141,7 @@ Videos de cada pantalla funcionando en el teléfono: [docs/evidencias.md](docs/e
 
 ## Documentación
 
+- [API y guía para la web](docs/api.md)
 - [Arquitectura](docs/arquitectura.md)
 - [Modelo de IA](docs/modelo-ia.md)
 - [Evidencias](docs/evidencias.md)

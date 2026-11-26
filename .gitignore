@@ -9,3 +9,6 @@ venv/
 .DS_Store
 .idea/
 .vscode/
+
+# Base de datos local
+backend/siat.db

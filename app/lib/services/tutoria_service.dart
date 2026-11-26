@@ -14,13 +14,12 @@ class TutoriaService {
               receiveTimeout: const Duration(seconds: 8),
             ));
 
-  /// GET /tutorias → tutorías del estudiante con su riesgo de inasistencia.
-  Future<List<Tutoria>> obtenerTutorias({String estudianteId = 'EST-001'}) async {
+  /// GET /estudiantes/{id}/tutorias → tutorías del estudiante, de la más reciente a la más antigua.
+  Future<List<Tutoria>> obtenerTutorias({int estudianteId = estudianteIdPrueba}) async {
     try {
       final respuesta = await _dio.get<List<dynamic>>(
-        '/tutorias',
+        '/estudiantes/$estudianteId/tutorias',
         queryParameters: {
-          'estudiante_id': estudianteId,
           if (escenarioDemo.isNotEmpty) 'escenario': escenarioDemo,
         },
       );

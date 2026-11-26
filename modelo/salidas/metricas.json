@@ -1,11 +1,23 @@
 {
-  "modelo": "Regresión logística (class_weight=balanced)",
+  "modelo": "Árbol de decisión (class_weight=balanced)",
+  "hiperparametros": {
+    "max_depth": 2,
+    "min_samples_leaf": 40
+  },
   "registros_entrenamiento": 1080,
   "registros_prueba": 270,
-  "exactitud": 0.589,
-  "precision_no_asiste": 0.25,
-  "recall_no_asiste": 0.633,
-  "f1_no_asiste": 0.358,
-  "auc_prueba": 0.635,
-  "auc_validacion_cruzada": 0.553
+  "exactitud": 0.548,
+  "precision_no_asiste": 0.234,
+  "recall_no_asiste": 0.653,
+  "f1_no_asiste": 0.344,
+  "auc_prueba": 0.58,
+  "auc_validacion_cruzada": 0.583,
+  "referencia_regresion_logistica": {
+    "exactitud": 0.589,
+    "precision_no_asiste": 0.25,
+    "recall_no_asiste": 0.633,
+    "f1_no_asiste": 0.358,
+    "auc_prueba": 0.635,
+    "auc_validacion_cruzada": 0.553
+  }
 }

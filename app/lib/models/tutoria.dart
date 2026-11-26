@@ -1,45 +1,47 @@
-enum NivelRiesgo { bajo, medio, alto, desconocido }
-
+/// Tutoría tal como la ve el estudiante (GET /estudiantes/{id}/tutorias).
+///
+/// El riesgo de inasistencia NO llega a la app del estudiante: solo lo ve el
+/// docente en la web, para no etiquetar al estudiante (LOPDP).
 class Tutoria {
-  final String id;
-  final DateTime fecha;
-  final String carrera;
-  final String materia;
-  final String? modalidad;
-  final String? franjaHoraria;
-  final double? duracionMin;
+  final int id;
   final String estado;
-  final double? riesgoInasistencia;
+  final String tema;
+  final String nivelDificultad;
+  final String materia;
+  final DateTime inicio;
+  final int duracionMin;
+  final String modalidad;
+  final String franjaHoraria;
+  final String docenteNombre;
+  final bool? asistio;
 
   const Tutoria({
     required this.id,
-    required this.fecha,
-    required this.carrera,
-    required this.materia,
     required this.estado,
-    this.modalidad,
-    this.franjaHoraria,
-    this.duracionMin,
-    this.riesgoInasistencia,
+    required this.tema,
+    required this.nivelDificultad,
+    required this.materia,
+    required this.inicio,
+    required this.duracionMin,
+    required this.modalidad,
+    required this.franjaHoraria,
+    required this.docenteNombre,
+    this.asistio,
   });
 
   factory Tutoria.fromJson(Map<String, dynamic> json) => Tutoria(
-        id: json['id_tutoria'] as String,
-        fecha: DateTime.parse(json['fecha_tutoria'] as String),
-        carrera: json['carrera'] as String,
+        id: json['id'] as int,
+        estado: json['estado'] as String,
+        tema: json['tema'] as String,
+        nivelDificultad: json['nivel_dificultad'] as String,
         materia: json['materia'] as String,
-        modalidad: json['modalidad'] as String?,
-        franjaHoraria: json['franja_horaria'] as String?,
-        duracionMin: (json['duracion_min'] as num?)?.toDouble(),
-        estado: json['estado_solicitud'] as String,
-        riesgoInasistencia: (json['riesgo_inasistencia'] as num?)?.toDouble(),
+        inicio: DateTime.parse(json['inicio'] as String),
+        duracionMin: json['duracion_min'] as int,
+        modalidad: json['modalidad'] as String,
+        franjaHoraria: json['franja_horaria'] as String,
+        docenteNombre: json['docente_nombre'] as String,
+        asistio: json['asistio'] as bool?,
       );
 
-  /// Mismos cortes que el backend (app/main.py → nivel_de_riesgo).
-  NivelRiesgo get nivelRiesgo => switch (riesgoInasistencia) {
-        null => NivelRiesgo.desconocido,
-        >= 0.6 => NivelRiesgo.alto,
-        >= 0.4 => NivelRiesgo.medio,
-        _ => NivelRiesgo.bajo,
-      };
+  bool get esFutura => inicio.isAfter(DateTime.now());
 }

@@ -9,28 +9,37 @@ class _ServicioFalso extends TutoriaService {
   _ServicioFalso(this.respuesta);
 
   @override
-  Future<List<Tutoria>> obtenerTutorias({String estudianteId = 'EST-001'}) => respuesta();
+  Future<List<Tutoria>> obtenerTutorias({int estudianteId = 1}) => respuesta();
 }
 
 Widget _app(TutoriaService s) => MaterialApp(home: MisTutoriasScreen(servicio: s));
 
+Tutoria _tutoria({String estado = 'Aceptada', bool? asistio}) => Tutoria(
+      id: 1,
+      estado: estado,
+      tema: 'Pruebas de hipótesis',
+      nivelDificultad: 'Alta',
+      materia: 'Estadística',
+      inicio: DateTime(2026, 12, 3, 10),
+      duracionMin: 60,
+      modalidad: 'Presencial',
+      franjaHoraria: 'Mañana',
+      docenteNombre: 'Ing. Andrea Paredes',
+      asistio: asistio,
+    );
+
 void main() {
-  testWidgets('muestra la lista con el riesgo de inasistencia', (tester) async {
+  testWidgets('muestra la lista con el estado de cada tutoría', (tester) async {
     await tester.pumpWidget(_app(_ServicioFalso(() async => [
-          Tutoria(
-            id: 'TUT-1',
-            fecha: DateTime(2026, 12, 3),
-            carrera: 'Ingeniería de Software',
-            materia: 'Estadística',
-            estado: 'Aceptada',
-            riesgoInasistencia: 0.72,
-          ),
+          _tutoria(estado: 'Pendiente'),
+          _tutoria(asistio: false),
         ])));
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
     await tester.pumpAndSettle();
-    expect(find.text('Estadística'), findsOneWidget);
-    expect(find.text('72 %'), findsOneWidget);
-    expect(find.text('Riesgo alto'), findsOneWidget);
+    expect(find.text('Estadística'), findsNWidgets(2));
+    expect(find.text('Pendiente'), findsOneWidget);
+    expect(find.text('No asististe'), findsOneWidget);
+    expect(find.text('Ing. Andrea Paredes'), findsNWidgets(2));
   });
 
   testWidgets('muestra el estado vacío', (tester) async {

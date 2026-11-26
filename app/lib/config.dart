@@ -11,6 +11,10 @@ const String apiUrl = String.fromEnvironment(
   defaultValue: 'http://10.0.2.2:8000',
 );
 
+/// Estudiante de prueba mientras no exista la pantalla de login (semana 8).
+/// estudiante01@uide.edu.ec tiene id 1 en los datos de prueba del backend.
+const int estudianteIdPrueba = int.fromEnvironment('ESTUDIANTE_ID', defaultValue: 1);
+
 /// Solo para grabar los videos de los estados: normal, vacio, error o lento.
 ///   flutter run --dart-define=ESCENARIO=vacio
 const String escenarioDemo = String.fromEnvironment('ESCENARIO');

@@ -15,36 +15,40 @@ class TarjetaTutoria extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = tutoria;
-    final fecha = '${t.fecha.day} ${_meses[t.fecha.month - 1]} ${t.fecha.year}';
-    final detalle = [
-      fecha,
-      if (t.franjaHoraria != null) t.franjaHoraria!,
-      if (t.modalidad != null) t.modalidad!,
-      if (t.duracionMin != null) '${t.duracionMin!.round()} min',
-    ].join(' · ');
+    final hora = '${t.inicio.hour.toString().padLeft(2, '0')}:'
+        '${t.inicio.minute.toString().padLeft(2, '0')}';
+    final fecha = '${t.inicio.day} ${_meses[t.inicio.month - 1]} · $hora';
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(t.materia, style: Theme.of(context).textTheme.titleMedium),
-                  const SizedBox(height: 4),
-                  Text(detalle, style: const TextStyle(color: Colors.grey)),
-                  const SizedBox(height: 8),
-                  Chip(
-                    label: Text(t.estado),
-                    visualDensity: VisualDensity.compact,
-                  ),
-                ],
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(t.materia, style: Theme.of(context).textTheme.titleMedium),
+                ),
+                _ChipEstado(tutoria: t),
+              ],
             ),
-            _IndicadorRiesgo(tutoria: t),
+            const SizedBox(height: 6),
+            Text(t.tema, maxLines: 2, overflow: TextOverflow.ellipsis),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 16,
+              runSpacing: 4,
+              children: [
+                _Dato(icono: Icons.event, texto: fecha),
+                _Dato(
+                  icono: t.modalidad == 'Virtual' ? Icons.videocam : Icons.place,
+                  texto: '${t.modalidad} · ${t.duracionMin} min',
+                ),
+                _Dato(icono: Icons.person, texto: t.docenteNombre),
+              ],
+            ),
           ],
         ),
       ),
@@ -52,30 +56,53 @@ class TarjetaTutoria extends StatelessWidget {
   }
 }
 
-/// Muestra la predicción del modelo de IA: probabilidad de inasistencia.
-class _IndicadorRiesgo extends StatelessWidget {
-  final Tutoria tutoria;
+class _Dato extends StatelessWidget {
+  final IconData icono;
+  final String texto;
 
-  const _IndicadorRiesgo({required this.tutoria});
+  const _Dato({required this.icono, required this.texto});
 
   @override
   Widget build(BuildContext context) {
-    final (color, texto) = switch (tutoria.nivelRiesgo) {
-      NivelRiesgo.alto => (Colors.deepOrange, 'Riesgo alto'),
-      NivelRiesgo.medio => (Colors.amber.shade800, 'Riesgo medio'),
-      NivelRiesgo.bajo => (Colors.teal, 'Riesgo bajo'),
-      NivelRiesgo.desconocido => (Colors.grey, 'Sin predicción'),
-    };
-    final p = tutoria.riesgoInasistencia;
-
-    return Column(
+    return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          p == null ? '—' : '${(p * 100).round()} %',
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: color),
-        ),
-        Text(texto, style: TextStyle(fontSize: 12, color: color)),
+        Icon(icono, size: 16, color: Colors.grey),
+        const SizedBox(width: 4),
+        Text(texto, style: const TextStyle(color: Colors.grey)),
       ],
+    );
+  }
+}
+
+/// Estado de la solicitud; si ya pasó, muestra si asistió.
+class _ChipEstado extends StatelessWidget {
+  final Tutoria tutoria;
+
+  const _ChipEstado({required this.tutoria});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = tutoria;
+    final (texto, color) = switch (t.asistio) {
+      true => ('Asististe', Colors.teal),
+      false => ('No asististe', Colors.deepOrange),
+      null => switch (t.estado) {
+          'Aceptada' => ('Aceptada', Colors.teal),
+          'Reprogramada' => ('Reprogramada', Colors.indigo),
+          'Pendiente' => ('Pendiente', Colors.amber.shade800),
+          'Rechazada' => ('Rechazada', Colors.red),
+          _ => (t.estado, Colors.grey),
+        },
+    };
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(texto, style: TextStyle(color: color, fontWeight: FontWeight.w600)),
     );
   }
 }
