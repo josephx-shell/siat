@@ -1,0 +1,11 @@
+{
+  "modelo": "Regresión logística (class_weight=balanced)",
+  "registros_entrenamiento": 1080,
+  "registros_prueba": 270,
+  "exactitud": 0.589,
+  "precision_no_asiste": 0.25,
+  "recall_no_asiste": 0.633,
+  "f1_no_asiste": 0.358,
+  "auc_prueba": 0.635,
+  "auc_validacion_cruzada": 0.553
+}
