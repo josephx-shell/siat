@@ -4,8 +4,9 @@ import '../models/tutoria.dart';
 
 class TarjetaTutoria extends StatelessWidget {
   final Tutoria tutoria;
+  final VoidCallback? onTap;
 
-  const TarjetaTutoria({super.key, required this.tutoria});
+  const TarjetaTutoria({super.key, required this.tutoria, this.onTap});
 
   static const _meses = [
     'ene', 'feb', 'mar', 'abr', 'may', 'jun',
@@ -21,7 +22,10 @@ class TarjetaTutoria extends StatelessWidget {
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: Padding(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -31,7 +35,7 @@ class TarjetaTutoria extends StatelessWidget {
                 Expanded(
                   child: Text(t.materia, style: Theme.of(context).textTheme.titleMedium),
                 ),
-                _ChipEstado(tutoria: t),
+                ChipEstado(tutoria: t),
               ],
             ),
             const SizedBox(height: 6),
@@ -50,6 +54,7 @@ class TarjetaTutoria extends StatelessWidget {
               ],
             ),
           ],
+        ),
         ),
       ),
     );
@@ -76,10 +81,10 @@ class _Dato extends StatelessWidget {
 }
 
 /// Estado de la solicitud; si ya pasó, muestra si asistió.
-class _ChipEstado extends StatelessWidget {
+class ChipEstado extends StatelessWidget {
   final Tutoria tutoria;
 
-  const _ChipEstado({required this.tutoria});
+  const ChipEstado({super.key, required this.tutoria});
 
   @override
   Widget build(BuildContext context) {
@@ -92,6 +97,7 @@ class _ChipEstado extends StatelessWidget {
           'Reprogramada' => ('Reprogramada', Colors.indigo),
           'Pendiente' => ('Pendiente', Colors.amber.shade800),
           'Rechazada' => ('Rechazada', Colors.red),
+          'Cancelada' => ('Cancelada', Colors.blueGrey),
           _ => (t.estado, Colors.grey),
         },
     };

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../tema/siat_tema.dart';
+
 /// Estado 1: mientras se consulta la API.
 class EstadoCargando extends StatelessWidget {
   const EstadoCargando({super.key});
@@ -20,18 +22,23 @@ class EstadoCargando extends StatelessWidget {
 }
 
 /// Estado 2: la API falló.
+/// Textos del Figma (Estados · «Error de conexión»).
 class EstadoError extends StatelessWidget {
   final String mensaje;
   final VoidCallback onReintentar;
 
-  const EstadoError({super.key, required this.mensaje, required this.onReintentar});
+  const EstadoError({
+    super.key,
+    this.mensaje = 'Revisa tu conexión e inténtalo de nuevo.',
+    required this.onReintentar,
+  });
 
   @override
   Widget build(BuildContext context) {
     return _Centrado(
       icono: Icons.cloud_off,
-      color: Colors.redAccent,
-      titulo: 'No pudimos cargar tus tutorías',
+      color: SiatColores.error,
+      titulo: 'No pudimos cargar tus datos',
       detalle: mensaje,
       accion: FilledButton.icon(
         onPressed: onReintentar,
@@ -42,7 +49,7 @@ class EstadoError extends StatelessWidget {
   }
 }
 
-/// Estado 3: la API respondió bien pero sin tutorías.
+/// Estado 3: la API respondió bien pero sin tutorías (Figma: «Estudiante sin tutorías»).
 class EstadoVacio extends StatelessWidget {
   final VoidCallback onRecargar;
 
@@ -52,9 +59,9 @@ class EstadoVacio extends StatelessWidget {
   Widget build(BuildContext context) {
     return _Centrado(
       icono: Icons.event_available,
-      color: Colors.teal,
-      titulo: 'Aún no tienes tutorías',
-      detalle: 'Cuando solicites una tutoría aparecerá aquí con su estado.',
+      color: SiatColores.primario,
+      titulo: 'Aún no tienes tutorías programadas',
+      detalle: 'Cuando solicites una, verás aquí la fecha y el lugar.',
       accion: OutlinedButton(onPressed: onRecargar, child: const Text('Actualizar')),
     );
   }

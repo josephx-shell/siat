@@ -19,6 +19,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from . import ia
+from .claves import verificar
 from .db import obtener_sesion
 from .esquemas import (AsistenciaEntrada, CambioEstadoEntrada, Cita, ErrorHorarioOcupado,
                        HorarioEntrada, HorarioSalida, LoginEntrada, PrediccionSalida,
@@ -97,22 +98,23 @@ def salud():
 # ---------- HU-01: Login ----------
 @app.post("/auth/login", response_model=Usuario, tags=["autenticación"])
 def login(datos: LoginEntrada, sesion: Session = Sesion):
-    """Entrada con el correo institucional.
+    """Entrada con correo institucional y contraseña (pantalla E1 del Figma).
 
-    Provisional: valida solo que el correo exista y sea @uide.edu.ec.
-    En una fase posterior se reemplaza por el inicio de sesión de Microsoft de la UIDE.
+    Más adelante se puede reemplazar por el inicio de sesión de Microsoft de la UIDE.
     """
     correo = datos.correo.strip().lower()
     if not correo.endswith(DOMINIO):
         raise HTTPException(400, f"Usa tu correo institucional ({DOMINIO})")
     e = sesion.scalar(select(Estudiante).where(Estudiante.correo == correo))
+    d = None if e else sesion.scalar(select(Docente).where(Docente.correo == correo))
+    cuenta = e or d
+    # Mismo mensaje si no existe o si la clave es incorrecta: no revela qué correos existen
+    if cuenta is None or not verificar(datos.clave, cuenta.clave_hash):
+        raise HTTPException(401, "Correo o contraseña incorrectos")
     if e:
         return Usuario(id=e.id, rol="estudiante", nombre=e.nombre, correo=e.correo,
                        carrera=e.carrera, semestre=e.semestre)
-    d = sesion.scalar(select(Docente).where(Docente.correo == correo))
-    if d:
-        return Usuario(id=d.id, rol="docente", nombre=d.nombre, correo=d.correo)
-    raise HTTPException(404, "No encontramos una cuenta con ese correo")
+    return Usuario(id=d.id, rol="docente", nombre=d.nombre, correo=d.correo)
 
 
 # ---------- HU-02: Horarios ----------

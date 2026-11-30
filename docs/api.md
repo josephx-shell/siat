@@ -11,6 +11,8 @@ Backend en FastAPI. Con el backend corriendo, la documentación interactiva (par
 
 Se crean solos la primera vez que arranca el backend. Todos son ficticios.
 
+**Contraseña de todos:** `siat2026`
+
 | Correo | Rol | id |
 |---|---|---|
 | `estudiante01@uide.edu.ec` … `estudiante06@uide.edu.ec` | estudiante | 1 a 6 |
@@ -50,7 +52,7 @@ El **riesgo solo lo ve el docente**. El endpoint del estudiante no lo devuelve, 
 `POST /auth/login`
 
 ```json
-{ "correo": "docente01@uide.edu.ec" }
+{ "correo": "docente01@uide.edu.ec", "clave": "siat2026" }
 ```
 
 Respuesta:
@@ -59,7 +61,9 @@ Respuesta:
 { "id": 1, "rol": "docente", "nombre": "Ing. Andrea Paredes", "correo": "docente01@uide.edu.ec", "carrera": null, "semestre": null }
 ```
 
-Errores: `400` si el correo no es `@uide.edu.ec` y `404` si no existe. Es un login provisional: más adelante se cambia por el de Microsoft de la UIDE.
+Errores: `400` si el correo no es `@uide.edu.ec` y `401` si el correo o la contraseña son incorrectos (mismo mensaje en ambos casos, para no revelar qué correos existen). Las contraseñas se guardan con PBKDF2, nunca en texto plano.
+
+Si la base de datos es de una versión anterior (sin contraseñas), regenérala con `python -m app.semilla --reiniciar`.
 
 ### Horarios (HU-02)
 

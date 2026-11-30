@@ -6,6 +6,7 @@ Para empezar de cero:
     python -m app.semilla --reiniciar
 
 Todos los nombres y correos son ficticios (LOPDP).
+Contraseña de todos los usuarios de prueba: siat2026
 """
 import argparse
 from datetime import datetime, timedelta
@@ -14,6 +15,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from . import ia
+from .claves import generar_hash
 from .db import Base, SesionLocal, engine
 from .tablas import (ACEPTADA, PENDIENTE, RECHAZADA, REPROGRAMADA, Docente, Estudiante,
                      Horario, Tutoria)
@@ -33,6 +35,8 @@ ESTUDIANTES = [
     ("estudiante05@uide.edu.ec", "Estudiante Cinco", "Psicología", 2, 6.8),
     ("estudiante06@uide.edu.ec", "Estudiante Seis", "Ingeniería de Software", 8, 8.7),
 ]
+
+CLAVE_DEMO = "siat2026"
 
 HORAS = [(10, "Presencial"), (16, "Virtual"), (19, "Presencial")]
 
@@ -69,8 +73,10 @@ def _horario(sesion: Session, docente_id: int, materia: str, dias: int, hoy: dat
 
 def cargar(sesion: Session) -> None:
     hoy = datetime.now()
-    docentes = [Docente(correo=c, nombre=n) for c, n, _ in DOCENTES]
-    estudiantes = [Estudiante(correo=c, nombre=n, carrera=ca, semestre=s, promedio=p)
+    clave = generar_hash(CLAVE_DEMO)
+    docentes = [Docente(correo=c, nombre=n, clave_hash=clave) for c, n, _ in DOCENTES]
+    estudiantes = [Estudiante(correo=c, nombre=n, carrera=ca, semestre=s, promedio=p,
+                              clave_hash=clave)
                    for c, n, ca, s, p in ESTUDIANTES]
     sesion.add_all(docentes + estudiantes)
     sesion.flush()

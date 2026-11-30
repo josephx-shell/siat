@@ -22,7 +22,7 @@ def api():
 
 
 def _login(api, correo):
-    r = api.post("/auth/login", json={"correo": correo})
+    r = api.post("/auth/login", json={"correo": correo, "clave": "siat2026"})
     assert r.status_code == 200, r.text
     return r.json()
 
@@ -39,7 +39,15 @@ def test_login_estudiante_y_docente(api):
 
 
 def test_login_rechaza_correo_externo(api):
-    assert api.post("/auth/login", json={"correo": "alguien@gmail.com"}).status_code == 400
+    r = api.post("/auth/login", json={"correo": "alguien@gmail.com", "clave": "x"})
+    assert r.status_code == 400
+
+
+def test_login_rechaza_clave_incorrecta(api):
+    r = api.post("/auth/login", json={"correo": "estudiante01@uide.edu.ec", "clave": "mala"})
+    assert r.status_code == 401
+    r = api.post("/auth/login", json={"correo": "noexiste@uide.edu.ec", "clave": "siat2026"})
+    assert r.status_code == 401
 
 
 def test_estudiante_no_ve_el_riesgo(api):

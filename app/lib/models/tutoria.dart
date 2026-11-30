@@ -44,4 +44,8 @@ class Tutoria {
       );
 
   bool get esFutura => inicio.isAfter(DateTime.now());
+
+  /// Misma regla que el backend: activa (Pendiente, Aceptada o Reprogramada) y futura.
+  bool get sePuedeCancelar =>
+      const ['Pendiente', 'Aceptada', 'Reprogramada'].contains(estado) && esFutura;
 }

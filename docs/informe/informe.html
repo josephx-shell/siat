@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SIAT-Loja · Informe Fase I</title>
+<style>
+  @page { size: A4; margin: 2.5cm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; line-height: 1.15; color: #1a1d23; margin: 0; }
+  h1 { font-size: 14pt; color: #910048; margin: 18pt 0 6pt; break-after: avoid; }
+  h2 { font-size: 12pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  ul, ol { margin: 0 0 6pt 16pt; padding: 0; }
+  li { margin-bottom: 2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 2pt; font-size: 9.5pt; line-height: 1.15; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th, td { border: 0.6pt solid #b9bec7; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #f3e6ed; font-weight: bold; }
+  .cap { font-size: 9.5pt; font-weight: bold; margin: 3pt 0 10pt; text-align: left; }
+  .cap-t { font-size: 9.5pt; font-weight: bold; margin: 8pt 0 2pt; break-after: avoid; }
+  .fig { text-align: center; break-inside: avoid; margin: 6pt 0 0; }
+  .fig svg { max-width: 100%; height: auto; }
+  .pend { background: #fff1a8; padding: 0 2pt; }
+  .nota { font-size: 9.5pt; color: #4a5160; }
+  .salto { break-before: page; }
+  /* Portada */
+  .portada { height: 24.6cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+  .portada .inst { font-size: 12pt; font-weight: bold; letter-spacing: .5pt; }
+  .portada .titulo { font-size: 24pt; font-weight: bold; color: #910048; margin: 10pt 0 4pt; }
+  .portada .sub { font-size: 13pt; color: #4a5160; }
+  .portada table { width: 88%; margin: 0 auto; font-size: 10.5pt; }
+  .portada td:first-child { width: 32%; font-weight: bold; background: #f7f7f9; }
+  .capturas { display: flex; gap: 6pt; justify-content: center; }
+  .capturas div { width: 19%; font-size: 8.5pt; text-align: center; }
+  .capturas img { width: 100%; border: 0.6pt solid #b9bec7; border-radius: 6pt; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PORTADA ======================= -->
+<section class="portada">
+  <div>
+    <p class="inst" style="text-align:center">UNIVERSIDAD INTERNACIONAL DEL ECUADOR · SEDE LOJA</p>
+    <p style="text-align:center">Ingeniería en Tecnologías de la Información · Quinto nivel</p>
+  </div>
+  <div>
+    <p class="titulo" style="text-align:center">SIAT-Loja</p>
+    <p class="sub" style="text-align:center">Sistema Inteligente de Alerta Temprana y Tutorías Académicas</p>
+    <p style="text-align:center;margin-top:8pt">Proyecto integrador del semestre · Informe de la Fase I</p>
+  </div>
+  <table>
+    <tr><td>Cliente</td><td>Coordinación Académica, UIDE sede Loja · contacto: <span class="pend">[nombre y cargo]</span></td></tr>
+    <tr><td>Grupo</td><td><span class="pend">[N.º de grupo]</span></td></tr>
+    <tr><td>Integrantes y rol</td><td>Joseph Cartuche · app móvil del estudiante, backend y modelo de IA<br>Ángel Medina · recorrido del tutor (Flutter Web), requisitos y documentación de datos</td></tr>
+    <tr><td>Materias que integra</td><td>Programación Móvil · Inteligencia Artificial · Minería de Datos · Ingeniería de Requisitos · <span class="pend">[otras materias del nivel]</span></td></tr>
+    <tr><td>Repositorio</td><td>https://github.com/josephx-shell/siat</td></tr>
+    <tr><td>Fecha</td><td>26 de noviembre de 2026</td></tr>
+  </table>
+  <p class="nota" style="text-align:center">Todos los datos de personas usados en el prototipo son ficticios.</p>
+</section>
+
+<!-- ======================= 1. RESUMEN ======================= -->
+<h1 class="salto">1. Resumen</h1>
+<p>SIAT-Loja es una aplicación móvil para estudiantes y tutores de la UIDE sede Loja que reemplaza la gestión de tutorías por correo, WhatsApp y hojas de cálculo. El estudiante inicia sesión con su correo institucional, recibe alertas tempranas sobre su situación en una asignatura, solicita tutorías y sigue sus compromisos; el tutor programa las sesiones y registra los acuerdos.</p>
+<p>El componente de inteligencia artificial es un árbol de decisión que estima la probabilidad de que un estudiante no asista a una tutoría programada. El tutor ve ese riesgo en su agenda y el sistema prioriza los recordatorios; el estudiante nunca ve una etiqueta de riesgo.</p>
+<p>Estado actual: diseño completo en Figma (E1–E9, T1–T5, A1–A4); backend FastAPI con base de datos y 10 pruebas automáticas; modelo entrenado con 1.525 registros simulados (AUC 0,58 en validación cruzada); pantalla de inicio de sesión y pantalla «Mis tutorías» funcionando en el teléfono con sus estados de carga, error y vacío.</p>
+
+<!-- ======================= 2. CLIENTE Y PROBLEMA ======================= -->
+<h1>2. Cliente y problema</h1>
+<h2>2.1 Cliente</h2>
+<p><b>Institución:</b> Universidad Internacional del Ecuador, sede Loja. <b>Área:</b> Coordinación Académica, patrocinadora del proyecto, con los docentes tutores como usuarios clave. <b>Persona de contacto:</b> <span class="pend">[nombre]</span>, <span class="pend">[cargo]</span>.</p>
+<h2>2.2 Cómo se hace hoy</h2>
+<p>Hoy una tutoría pasa por estos pasos, sin un sistema que los una:</p>
+<ol>
+  <li>El estudiante escribe al docente por correo o WhatsApp para pedir la tutoría.</li>
+  <li>El docente responde cuando puede y acuerda la hora por el mismo medio.</li>
+  <li>La asistencia y lo trabajado se anotan, cuando se anotan, en una hoja de cálculo o en papel.</li>
+  <li>Coordinación no tiene un consolidado: para un informe debe pedir los datos a cada docente.</li>
+</ol>
+<p><b>Qué sale mal:</b> solicitudes que se pierden entre chats; no se sabe cuántas tutorías hay pendientes; el docente reserva tiempo para citas a las que el estudiante no llega; y los registros manuales tienen duplicados, nombres escritos de varias formas y campos vacíos. En el dataset de prueba construido con las reglas del SRS encontramos 25 registros duplicados, faltantes en 6 columnas y que el 18 % de las tutorías aceptadas terminó sin el estudiante. <span class="pend">[Tiempo promedio que hoy tarda en confirmarse una tutoría, según el cliente]</span>.</p>
+<h2>2.3 Evidencia del contacto con el cliente</h2>
+<table>
+  <tr><th style="width:24%">Elemento</th><th>Detalle</th></tr>
+  <tr><td>Reunión</td><td><span class="pend">[fecha, lugar y participantes]</span></td></tr>
+  <tr><td>Preguntas realizadas</td><td>¿Cómo solicita hoy un estudiante una tutoría? ¿Quién registra la asistencia y dónde? ¿Cuánto tarda en confirmarse una cita? ¿Qué reportes necesita Coordinación? ¿Qué datos se pueden compartir y con qué autorización?</td></tr>
+  <tr><td>Material entregado</td><td><span class="pend">[formatos, hojas de cálculo o fotos del proceso actual]</span></td></tr>
+  <tr><td>Documentos previos</td><td>Visión del producto, mapa de interesados, SRS (RF-01 a RF-10, RNF-01 a RNF-06) y backlog priorizado del Sprint 1 (Ingeniería de Requisitos).</td></tr>
+</table>
+<p class="cap">Tabla 1. Evidencia del levantamiento con el cliente.</p>
+
+<!-- ======================= 3. USUARIOS ======================= -->
+<h1>3. Usuarios</h1>
+<table>
+  <tr><th style="width:18%">Usuario</th><th>Qué hace en la app</th></tr>
+  <tr><td>Estudiante</td><td>Inicia sesión, ve alertas sobre actividades, calificaciones y asistencia de una asignatura, solicita tutorías, sigue su estado y revisa los acuerdos y compromisos de cada sesión.</td></tr>
+  <tr><td>Tutor (docente)</td><td>Revisa las solicitudes, programa fecha, hora y lugar, ve el riesgo de inasistencia calculado por la IA y registra la sesión, los temas y los compromisos.</td></tr>
+  <tr><td>Administración (Coordinación)</td><td>Gestiona usuarios, asignaturas, permisos y reglas de alerta, y consulta el resumen del programa de tutorías.</td></tr>
+</table>
+<p class="cap">Tabla 2. Tipos de usuario.</p>
+
+<!-- ======================= 4. OBJETIVOS ======================= -->
+<h1>4. Objetivos</h1>
+<p><b>Objetivo general.</b> Desarrollar una aplicación móvil que centralice la solicitud, programación y seguimiento de las tutorías académicas de la UIDE sede Loja e incorpore un modelo de IA que anticipe la inasistencia, para que los tutores usen mejor su tiempo y los estudiantes reciban apoyo a tiempo.</p>
+<p><b>Objetivos específicos</b> (comprobables en la semana 16):</p>
+<ol>
+  <li>Un estudiante solicita una tutoría desde el teléfono y el tutor la programa en menos de 3 minutos de uso (RNF-04), demostrado en vivo.</li>
+  <li>El backend aplica las reglas del SRS (anticipación de 2 h a 30 días, tema de hasta 300 caracteres, máximo 3 solicitudes pendientes), verificado con pruebas automáticas.</li>
+  <li>El modelo de inasistencia alcanza un AUC ≥ 0,75 y un recall ≥ 0,70 sobre datos reales o, si no llegan, documenta por qué no y queda como apoyo para ordenar recordatorios.</li>
+  <li>La app se publica en Google Play (prueba interna) con un Android App Bundle firmado.</li>
+</ol>
+
+<!-- ======================= 5. ALCANCE ======================= -->
+<h1>5. Alcance</h1>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:38%">Historia de usuario</th><th>Criterios de aceptación</th></tr>
+  <tr><td>1</td><td>Como <b>estudiante o tutor</b> quiero iniciar sesión con mi correo institucional para no crear otra cuenta.</td><td>Solo acepta correos @uide.edu.ec. Con datos incorrectos muestra «Correo o contraseña incorrectos» sin revelar si el correo existe. La contraseña se guarda cifrada.</td></tr>
+  <tr><td>2</td><td>Como <b>estudiante</b> quiero ver alertas de mis asignaturas para saber a tiempo si necesito apoyo.</td><td>Cada alerta dice qué pasó, en qué asignatura y qué puedo hacer. Nunca usa etiquetas sobre la persona. Sin alertas, muestra «Todo al día».</td></tr>
+  <tr><td>3</td><td>Como <b>estudiante</b> quiero solicitar una tutoría para resolver mis dudas a tiempo.</td><td>Elijo asignatura, modalidad, horario y motivo; la solicitud queda «Pendiente». Solo con 2 h a 30 días de anticipación y hasta 3 pendientes. Si el horario se ocupó, veo «Horario no disponible» y 3 alternativas.</td></tr>
+  <tr><td>4</td><td>Como <b>tutor</b> quiero programar las solicitudes para ordenar mi agenda.</td><td>Al programar, la tutoría pasa a «Programada» y el sistema calcula y guarda el riesgo de inasistencia. El riesgo lo ve solo el tutor.</td></tr>
+  <tr><td>5</td><td>Como <b>tutor</b> quiero registrar la sesión, los temas y los compromisos para dejar evidencia.</td><td>Solo en tutorías programadas que ya ocurrieron. La tutoría pasa a «Completada» y el estudiante ve los acuerdos en su seguimiento. El dato de asistencia queda disponible para reentrenar el modelo.</td></tr>
+</table>
+<p class="cap">Tabla 3. Funciones principales como historias de usuario.</p>
+<p><b>Fuera del alcance de esta versión:</b></p>
+<ul>
+  <li>Sincronización con Google Calendar u Outlook (RF-10, «Won’t» en el SRS).</li>
+  <li>Inicio de sesión con la cuenta Microsoft de la UIDE (se usa correo y contraseña propios).</li>
+  <li>Conexión con el sistema académico real: las alertas usan reglas simples sobre datos ficticios.</li>
+  <li>Videollamada dentro de la app: la tutoría virtual usa un enlace externo.</li>
+  <li>Chat entre estudiante y tutor, y publicación en la App Store de iOS.</li>
+  <li>Reportes exportables a Excel para Coordinación (RF-08) y encuesta de satisfacción (RF-09), salvo que sobre tiempo en la semana 15.</li>
+</ul>
+
+<!-- ======================= 6. DATOS Y MODELO DE IA ======================= -->
+<h1>6. Datos y modelo de IA</h1>
+<h2>6.1 Para qué sirve el modelo</h2>
+<p>El modelo <b>clasifica</b> cada tutoría programada según la probabilidad de que el estudiante <b>no asista</b>. Con esa probabilidad el sistema envía primero los recordatorios a las citas de mayor riesgo (RF-06) y el tutor sabe cuáles conviene confirmar. No basta una regla con un <code>if</code>: en el análisis exploratorio ninguna variable sola explica la inasistencia. La modalidad virtual se asocia con más asistencia y la franja nocturna con menos, pero todas las correlaciones individuales son débiles; el modelo combina 15 variables a la vez.</p>
+<p>Las alertas tempranas al estudiante (actividades, calificaciones, asistencia) usan por ahora reglas simples y transparentes, como define el diseño; un modelo para ellas se evaluará cuando existan datos académicos reales.</p>
+<h2>6.2 Datos</h2>
+<table>
+  <tr><th style="width:24%">Aspecto</th><th>Detalle</th></tr>
+  <tr><td>Origen</td><td>Registro de solicitudes de tutoría (abril–octubre de 2026), <b>simulado</b> a partir de las reglas del SRS porque el SIAT está en desarrollo. Reproduce los problemas de los registros manuales.</td></tr>
+  <tr><td>Volumen</td><td>1.525 registros y 19 campos; tras la limpieza, 1.350 filas y 34 columnas.</td></tr>
+  <tr><td>Campos</td><td>carrera, semestre, materia, modalidad, franja horaria, nivel de dificultad, anticipación, duración, longitud del tema, tutorías previas, promedio previo, estado y asistió (objetivo). Se excluyen nota posterior y satisfacción por fuga de información.</td></tr>
+  <tr><td>Datos reales</td><td>Se solicitará a Coordinación un extracto anonimizado del registro de tutorías, en la semana 6, con fecha límite en la semana 8. <span class="pend">[confirmar la autorización del cliente]</span></td></tr>
+  <tr><td>LOPDP</td><td>Sin nombres, cédulas ni correos en el entrenamiento; identificadores seudonimizados; el ID del docente no se usa. El riesgo solo lo ve el tutor asignado; el estudiante nunca recibe una etiqueta.</td></tr>
+</table>
+<p class="cap">Tabla 4. Datos del modelo.</p>
+<p>El preprocesamiento (notebook de EDA) elimina duplicados, unifica texto, recorta la anticipación a la regla de 2 a 720 horas con transformación logarítmica, winsoriza atípicos, imputa faltantes con KNN y moda, codifica con Ordinal y One-Hot y escala con StandardScaler. Todo esto se repite dentro de un <code>Pipeline</code> de scikit-learn, para que el modelo reciba los datos crudos de una cita.</p>
+<h2>6.3 Entrenamiento</h2>
+<p>Se entrena en Python con scikit-learn, localmente o en Google Colab (<code>modelo/entrenar.py</code>). El modelo es un <b>árbol de decisión</b> con <code>class_weight="balanced"</code>; la profundidad se elige con <code>GridSearchCV</code> y validación cruzada de 5 pliegues. Se eligió por su interpretabilidad: sus reglas explican por qué una cita tiene riesgo alto. Como el 82 % de los estudiantes sí asiste, la exactitud engaña (decir siempre «asiste» acierta el 82 %); por eso se mide <b>F1 y AUC de la clase «no asiste»</b>.</p>
+<table>
+  <tr><th>Métrica (clase «no asiste»)</th><th>Árbol de decisión</th><th>Regresión logística (referencia)</th></tr>
+  <tr><td>Exactitud</td><td>0,55</td><td>0,59</td></tr>
+  <tr><td>Recall</td><td>0,65</td><td>0,63</td></tr>
+  <tr><td>F1</td><td>0,34</td><td>0,36</td></tr>
+  <tr><td>AUC (prueba, 20 %)</td><td>0,58</td><td>0,64</td></tr>
+  <tr><td><b>AUC (validación cruzada)</b></td><td><b>0,58</b></td><td>0,55</td></tr>
+</table>
+<p class="cap">Tabla 5. Resultados con datos simulados. Meta para la semana 14: AUC ≥ 0,75 y recall ≥ 0,70 con datos reales.</p>
+<p>El árbol elegido tiene profundidad 2 y decide con tres variables: carrera, modalidad presencial y mes. Los resultados son modestos porque los datos simulados tienen poca señal; para mejorarlos se agregará el historial de inasistencias del estudiante y se probará SMOTE y el ajuste del umbral.</p>
+<h2>6.4 Consumo desde la app</h2>
+<p>El modelo <b>no va dentro del teléfono</b>: el backend carga el archivo <code>.joblib</code>. Cuando el tutor programa una tutoría, el backend arma las variables desde la base de datos, calcula la probabilidad y la guarda en la tabla <code>prediccion</code>; la agenda del tutor la muestra como riesgo bajo, medio o alto. Así se puede reentrenar sin publicar una nueva versión de la app.</p>
+
+<!-- ======================= 7. ARQUITECTURA ======================= -->
+<h1>7. Arquitectura e infraestructura</h1>
+<div class="fig">
+<svg viewBox="0 0 640 300" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5160"/></marker></defs>
+  <g stroke="#910048" stroke-width="1.4" fill="#fbf2f6">
+    <rect x="10" y="30" width="150" height="62" rx="8"/>
+    <rect x="10" y="190" width="150" height="62" rx="8"/>
+    <rect x="250" y="95" width="150" height="100" rx="8"/>
+    <rect x="490" y="30" width="140" height="70" rx="8"/>
+    <rect x="490" y="190" width="140" height="70" rx="8"/>
+  </g>
+  <g fill="#1a1d23" text-anchor="middle">
+    <text x="85" y="55" font-weight="bold">App Flutter</text><text x="85" y="72">Estudiante (Android/iOS)</text>
+    <text x="85" y="215" font-weight="bold">Flutter (web y móvil)</text><text x="85" y="232">Tutor y Administración</text>
+    <text x="325" y="125" font-weight="bold">API REST</text><text x="325" y="142">FastAPI (Python)</text><text x="325" y="159">reglas del SRS</text><text x="325" y="176">autenticación</text>
+    <text x="560" y="55" font-weight="bold">Base de datos</text><text x="560" y="72">SQLite hoy</text><text x="560" y="88">PostgreSQL al desplegar</text>
+    <text x="560" y="215" font-weight="bold">Modelo de IA</text><text x="560" y="232">árbol de decisión</text><text x="560" y="248">scikit-learn (.joblib)</text>
+  </g>
+  <g stroke="#4a5160" stroke-width="1.2" fill="none" marker-end="url(#f)">
+    <path d="M160,52 L248,112"/><path d="M248,128 L160,72"/>
+    <path d="M160,212 L248,168"/><path d="M248,184 L160,232"/>
+    <path d="M400,115 L488,58"/><path d="M488,78 L400,135"/>
+    <path d="M400,160 L488,212"/><path d="M488,232 L400,178"/>
+  </g>
+  <g fill="#4a5160" font-size="9.5" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">
+    <text x="190" y="62">solicitud (JSON)</text><text x="222" y="112">tutorías, alertas</text>
+    <text x="190" y="196">programar, sesión</text><text x="214" y="238">agenda + riesgo</text>
+    <text x="446" y="68">SQL</text><text x="452" y="118">registros</text>
+    <text x="450" y="176">variables de la cita</text><text x="446" y="232">probabilidad</text>
+  </g>
+</svg>
+</div>
+<p class="cap">Figura 1. Arquitectura del SIAT-Loja y datos que viajan entre sus partes.</p>
+<table>
+  <tr><th style="width:18%">Decisión</th><th>Respuesta</th></tr>
+  <tr><td>Backend</td><td>API propia en <b>FastAPI</b> (Python). Endpoints de inicio de sesión, horarios, solicitudes, agenda del tutor, registro de sesión y predicción; documentación automática en <code>/docs</code>.</td></tr>
+  <tr><td>Base de datos</td><td><b>SQLite</b> durante el desarrollo y <b>PostgreSQL</b> al desplegar; con SQLAlchemy el cambio es solo la variable <code>DATABASE_URL</code>. Tablas en la Figura 2.</td></tr>
+  <tr><td>Despliegue</td><td>Local por ahora; en la semana 11 se mueve a <span class="pend">[Render, Railway o servidor de la UIDE]</span>.</td></tr>
+  <tr><td>Modelo de IA</td><td>Árbol de decisión entrenado con el registro de tutorías en Colab o local; la app lo consume a través de la API (detalle en la sección 6).</td></tr>
+  <tr><td>Reparto</td><td>Joseph: app del estudiante, backend y modelo. Ángel: recorrido del tutor y administración, y documentación de datos.</td></tr>
+  <tr><td>Por qué</td><td>Flutter es lo que usamos en Programación Móvil y sirve también para web. FastAPI es Python, igual que el modelo, así que carga el <code>.joblib</code> sin convertirlo. SQLite no requiere instalar nada y PostgreSQL es gratuito.</td></tr>
+</table>
+<p class="cap">Tabla 6. Decisiones de arquitectura.</p>
+<div class="fig">
+<svg viewBox="0 0 640 230" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="10">
+  <g stroke="#910048" stroke-width="1.2" fill="#ffffff">
+    <rect x="10" y="10" width="150" height="100"/><rect x="245" y="10" width="160" height="125"/><rect x="480" y="10" width="150" height="100"/>
+    <rect x="245" y="160" width="160" height="65"/><rect x="480" y="130" width="150" height="95"/>
+  </g>
+  <g fill="#f3e6ed"><rect x="10.6" y="10.6" width="148.8" height="17"/><rect x="245.6" y="10.6" width="158.8" height="17"/><rect x="480.6" y="10.6" width="148.8" height="17"/><rect x="245.6" y="160.6" width="158.8" height="17"/><rect x="480.6" y="130.6" width="148.8" height="17"/></g>
+  <g fill="#1a1d23">
+    <text x="18" y="23" font-weight="bold">estudiante</text><text x="18" y="42">id (PK)</text><text x="18" y="56">correo, clave_hash</text><text x="18" y="70">nombre, carrera</text><text x="18" y="84">semestre, promedio</text>
+    <text x="253" y="23" font-weight="bold">tutoria</text><text x="253" y="42">id (PK)</text><text x="253" y="56">estudiante_id (FK)</text><text x="253" y="70">horario_id (FK)</text><text x="253" y="84">tema, nivel_dificultad</text><text x="253" y="98">estado, creada_en</text><text x="253" y="112">asistio, resumen</text>
+    <text x="488" y="23" font-weight="bold">horario</text><text x="488" y="42">id (PK)</text><text x="488" y="56">docente_id (FK)</text><text x="488" y="70">materia, inicio</text><text x="488" y="84">duracion_min, modalidad</text>
+    <text x="253" y="173" font-weight="bold">prediccion</text><text x="253" y="192">id (PK), tutoria_id (FK)</text><text x="253" y="206">probabilidad, nivel</text><text x="253" y="220">version_modelo, creada_en</text>
+    <text x="488" y="143" font-weight="bold">docente</text><text x="488" y="162">id (PK)</text><text x="488" y="176">correo, clave_hash</text><text x="488" y="190">nombre</text>
+  </g>
+  <g stroke="#4a5160" stroke-width="1.1" fill="none">
+    <path d="M160,60 L245,60"/><path d="M405,60 L480,60"/><path d="M325,135 L325,160"/><path d="M555,110 L555,130"/>
+  </g>
+  <g fill="#4a5160" font-size="9.5">
+    <text x="166" y="54">1</text><text x="232" y="54">N</text><text x="411" y="54">N</text><text x="468" y="54">1</text>
+    <text x="330" y="146">1</text><text x="330" y="157">N</text><text x="560" y="120">1 → N</text>
+  </g>
+</svg>
+</div>
+<p class="cap">Figura 2. Diagrama entidad-relación (implementado en <code>backend/app/tablas.py</code>).</p>
+
+<!-- ======================= 8. DISEÑO DE LA APP ======================= -->
+<h1>8. Diseño de la app</h1>
+<p>El prototipo completo está en Figma (SIAT-Loja · Prototipo móvil), con pantallas base de 390 × 844, áreas táctiles de 44 px o más, tipografía Inter y el color institucional #910048. Los estados siempre se muestran con texto y color, nunca solo con color.</p>
+<div class="fig">
+<svg viewBox="0 0 640 250" width="600" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="9.5">
+  <defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5160"/></marker></defs>
+  <g stroke="#910048" stroke-width="1.1" fill="#fbf2f6">
+    <rect x="5" y="105" width="70" height="34" rx="6"/>
+    <rect x="105" y="10" width="78" height="34" rx="6"/><rect x="210" y="10" width="78" height="34" rx="6"/><rect x="315" y="10" width="78" height="34" rx="6"/><rect x="420" y="10" width="78" height="34" rx="6"/><rect x="525" y="10" width="78" height="34" rx="6"/>
+    <rect x="105" y="58" width="78" height="34" rx="6"/><rect x="525" y="58" width="78" height="34" rx="6"/><rect x="420" y="58" width="78" height="34" rx="6"/>
+    <rect x="105" y="125" width="78" height="34" rx="6"/><rect x="210" y="125" width="78" height="34" rx="6"/><rect x="315" y="125" width="78" height="34" rx="6"/><rect x="420" y="125" width="78" height="34" rx="6"/><rect x="525" y="125" width="78" height="34" rx="6"/>
+    <rect x="105" y="195" width="78" height="34" rx="6"/><rect x="210" y="185" width="78" height="26" rx="6"/><rect x="210" y="215" width="78" height="26" rx="6"/><rect x="315" y="185" width="78" height="26" rx="6"/>
+  </g>
+  <g fill="#1a1d23" text-anchor="middle">
+    <text x="40" y="119" font-weight="bold">E1</text><text x="40" y="131">Inicio sesión</text>
+    <text x="144" y="24" font-weight="bold">E2</text><text x="144" y="36">Inicio</text>
+    <text x="249" y="24" font-weight="bold">E3</text><text x="249" y="36">Alertas</text>
+    <text x="354" y="24" font-weight="bold">E4</text><text x="354" y="36">Detalle alerta</text>
+    <text x="459" y="24" font-weight="bold">E5</text><text x="459" y="36">Solicitar</text>
+    <text x="564" y="24" font-weight="bold">E6</text><text x="564" y="36">Enviada</text>
+    <text x="144" y="72" font-weight="bold">E9</text><text x="144" y="84">Sin alertas</text>
+    <text x="564" y="72" font-weight="bold">E7</text><text x="564" y="84">Seguimiento</text>
+    <text x="459" y="72" font-weight="bold">E8</text><text x="459" y="84">Completada</text>
+    <text x="144" y="139" font-weight="bold">T1</text><text x="144" y="151">Solicitudes</text>
+    <text x="249" y="139" font-weight="bold">T2</text><text x="249" y="151">Detalle</text>
+    <text x="354" y="139" font-weight="bold">T3</text><text x="354" y="151">Programar</text>
+    <text x="459" y="139" font-weight="bold">T4</text><text x="459" y="151">Registrar</text>
+    <text x="564" y="139" font-weight="bold">T5</text><text x="564" y="151">Registrada</text>
+    <text x="144" y="209" font-weight="bold">A1</text><text x="144" y="221">Panel admin.</text>
+    <text x="249" y="202">A2 Usuarios</text><text x="249" y="232">A3 Asignaturas</text><text x="354" y="202">A4 Permisos</text>
+  </g>
+  <g stroke="#4a5160" stroke-width="1" fill="none" marker-end="url(#g)">
+    <path d="M75,114 L104,30"/><path d="M75,122 L104,142"/><path d="M75,132 L104,210"/>
+    <path d="M183,27 L209,27"/><path d="M288,27 L314,27"/><path d="M393,27 L419,27"/><path d="M498,27 L524,27"/>
+    <path d="M144,44 L144,57"/><path d="M564,44 L564,57"/><path d="M525,75 L499,75"/>
+    <path d="M183,142 L209,142"/><path d="M288,142 L314,142"/><path d="M393,142 L419,142"/><path d="M498,142 L524,142"/>
+    <path d="M183,205 L209,198"/><path d="M183,215 L209,226"/><path d="M288,198 L314,198"/>
+  </g>
+  <g fill="#4a5160" font-size="9"><text x="5" y="20">Estudiante</text><text x="5" y="175">Tutor</text><text x="5" y="245">Administración</text></g>
+</svg>
+</div>
+<p class="cap">Figura 3. Mapa de navegación con todas las pantallas planificadas (Figma).</p>
+<h2>8.1 Pantalla de Joseph Cartuche · Inicio de sesión (E1) y Mis tutorías</h2>
+<p>Consume la API propia del SIAT: <code>POST /auth/login</code> para el inicio de sesión y <code>GET /estudiantes/{id}/tutorias</code> para la lista. Construida con Dio, <code>FutureBuilder</code> y widgets reutilizables de estado; cubierta por 8 pruebas de widgets. Video funcionando en el teléfono: <span class="pend">[enlace al video]</span>.</p>
+<div class="fig capturas">
+  <div><img src="../capturas/e1-login.png"><br>E1 · Inicio de sesión</div>
+  <div><img src="../capturas/joseph-carga.png"><br>Carga</div>
+  <div><img src="../capturas/joseph-error.png"><br>Error</div>
+  <div><img src="../capturas/joseph-vacio.png"><br>Vacío</div>
+  <div><img src="../capturas/joseph-datos.png"><br>Con datos</div>
+</div>
+<p class="cap">Figura 4. Pantallas de Joseph Cartuche en sus estados de carga, error, vacío y con datos.</p>
+<h2>8.2 Pantalla de Ángel Medina · <span class="pend">[nombre de la pantalla]</span></h2>
+<p>API que consume: <span class="pend">[endpoint]</span>. Capturas de carga, error, vacío y con datos: <span class="pend">[agregar]</span>. Video: <span class="pend">[enlace]</span>.</p>
+
+<!-- ======================= 9. INTEGRACIÓN ======================= -->
+<h1>9. Integración con las materias del semestre</h1>
+<table>
+  <tr><th style="width:15%">Materia</th><th style="width:22%">Qué ya aprendieron ahí</th><th style="width:27%">Qué parte del proyecto sale de eso</th><th style="width:22%">Evidencia</th><th>Responsable</th></tr>
+  <tr><td>Programación Móvil</td><td>Dart 3, widgets, consumo de APIs con Dio, estados de carga, error y vacío.</td><td>La app Flutter: E1 Inicio de sesión y Mis tutorías conectadas al backend (sección 8). En la semana 13, Provider o Riverpod.</td><td><code>app/</code>, 8 pruebas de widgets, video en el teléfono.</td><td>Joseph</td></tr>
+  <tr><td>Inteligencia Artificial</td><td>EDA, preprocesamiento, aprendizaje supervisado, métricas para clases desbalanceadas.</td><td>El modelo de inasistencia de la sección 6 y su consumo desde la API.</td><td>Notebook de EDA, <code>modelo/entrenar.py</code>, <code>metricas.json</code>.</td><td>Joseph</td></tr>
+  <tr><td>Minería de Datos</td><td>Metodología KDD, calidad de datos, árbol de decisión, evaluación.</td><td>El proceso KDD que justifica el árbol de decisión y el plan de calidad de los datos reales.</td><td>Informe técnico KDD del SIAT (24/11/2026), reglas del árbol.</td><td>Ángel</td></tr>
+  <tr><td>Ingeniería de Requisitos</td><td>Visión, interesados, SRS, historias de usuario, criterios de aceptación.</td><td>Las historias y criterios de la sección 5 y las reglas que valida el backend (2 h–30 días, 300 caracteres, 3 pendientes).</td><td>SRS y backlog del Sprint 1; pruebas del backend.</td><td>Ángel</td></tr>
+  <tr><td><span class="pend">[Materia]</span></td><td><span class="pend">[…]</span></td><td><span class="pend">[…]</span></td><td><span class="pend">[…]</span></td><td><span class="pend">[…]</span></td></tr>
+</table>
+<p class="cap">Tabla 7. Aporte de cada materia al proyecto.</p>
+
+<!-- ======================= 10. REPARTO ======================= -->
+<h1>10. Reparto del trabajo</h1>
+<table>
+  <tr><th style="width:17%">Integrante</th><th style="width:22%">Rol</th><th>Partes que construye</th><th style="width:22%">Materias cuyo aporte lidera</th></tr>
+  <tr><td>Joseph Cartuche</td><td>Desarrollo móvil e IA</td><td>Pantallas del estudiante (E1–E9), backend FastAPI, base de datos y modelo de inasistencia.</td><td>Programación Móvil, Inteligencia Artificial</td></tr>
+  <tr><td>Ángel Medina</td><td>Recorrido del tutor y datos</td><td>Pantallas del tutor (T1–T5) y de administración (A1–A4) en Flutter, plan KDD y documentación de requisitos.</td><td>Minería de Datos, Ingeniería de Requisitos</td></tr>
+</table>
+<p class="cap">Tabla 8. Reparto del trabajo.</p>
+
+<!-- ======================= 11. CRONOGRAMA ======================= -->
+<h1>11. Cronograma</h1>
+<table>
+  <tr><th style="width:7%">Sem.</th><th style="width:11%">Lunes</th><th>Qué estará terminado</th><th style="width:12%">Quién</th><th style="width:20%">Cómo se comprueba</th></tr>
+  <tr><td>6</td><td>30 nov</td><td>Pedido formal de datos a Coordinación; estados del backend alineados al Figma (Programada, Completada).</td><td>Joseph, Ángel</td><td>Correo enviado; commit</td></tr>
+  <tr><td>7</td><td>7 dic</td><td>E2 Inicio y E3 Alertas con reglas de demostración; T1 Solicitudes.</td><td>Joseph, Ángel</td><td>Video; commit</td></tr>
+  <tr><td>8</td><td>14 dic</td><td>E5 Solicitar y E6 Solicitud enviada; T2–T3 Programar. Fecha límite de datos reales.</td><td>Joseph, Ángel</td><td>Demo en el teléfono</td></tr>
+  <tr><td>9</td><td>21 dic</td><td><b>Navidad:</b> semana ligera; reentrenar si llegaron los datos.</td><td>Joseph</td><td>Commit del notebook</td></tr>
+  <tr><td>10</td><td>28 dic</td><td><b>Fase II del proyecto</b> (con Año Nuevo): informe actualizado y recorrido completo solicitar → programar.</td><td>Ambos</td><td>Informe Fase II; demo</td></tr>
+  <tr><td>11</td><td>4 ene</td><td>Backend desplegado en la nube; E7 Seguimiento y T4–T5 Registrar sesión.</td><td>Joseph, Ángel</td><td>URL pública; video</td></tr>
+  <tr><td>12</td><td>11 ene</td><td>E8 Completada, E9 Sin alertas y A1–A4 Administración.</td><td>Joseph, Ángel</td><td>Video</td></tr>
+  <tr><td>13</td><td>18 ene</td><td>Gestión de estado con Provider o Riverpod y pruebas de widgets e integración.</td><td>Ambos</td><td>Reporte de pruebas</td></tr>
+  <tr><td>14</td><td>25 ene</td><td>Riesgo de la IA visible en la agenda del tutor; análisis de protección de datos (LOPDP).</td><td>Joseph</td><td>Demo; documento LOPDP</td></tr>
+  <tr><td>15</td><td>1 feb</td><td>Publicación en Google Play (prueba interna).</td><td>Joseph</td><td>Enlace de prueba interna</td></tr>
+  <tr><td>16</td><td>8 feb</td><td>Entrega final: repositorio, Android App Bundle firmado y demostración en el teléfono.</td><td>Ambos</td><td>AAB firmado; demo en vivo</td></tr>
+</table>
+<p class="cap">Tabla 9. Cronograma de la semana 6 a la 16, alineado con los hitos de Programación Móvil.</p>
+
+<!-- ======================= 12. RIESGOS ======================= -->
+<h1>12. Riesgos</h1>
+<table>
+  <tr><th style="width:30%">Riesgo</th><th style="width:10%">Nivel</th><th>Qué haremos si pasa</th></tr>
+  <tr><td>Coordinación no entrega los datos reales a tiempo.</td><td>Alto</td><td>Seguimos con el dataset simulado y lo documentamos como tal; pedimos un extracto anonimizado desde la semana 6 con fecha límite en la semana 8; el sistema genera sus propios datos de asistencia desde que se use.</td></tr>
+  <tr><td>El modelo no llega a la meta (hoy AUC 0,58).</td><td>Alto</td><td>Agregamos variables con más señal (historial de inasistencias), probamos SMOTE y el ajuste del umbral. Si aun así no llega, el puntaje solo ordena los recordatorios y no se muestra como diagnóstico.</td></tr>
+  <tr><td>Un integrante se atrasa, sobre todo en Navidad y Año Nuevo.</td><td>Medio</td><td>Semanas 9 y 10 con poca carga planificada; seguimiento semanal en el tablero de GitHub; las pantallas del estudiante y del tutor son independientes y pueden reasignarse.</td></tr>
+</table>
+<p class="cap">Tabla 10. Riesgos principales y plan de respuesta.</p>
+
+</body>
+</html>

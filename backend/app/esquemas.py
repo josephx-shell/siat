@@ -19,6 +19,7 @@ class _Base(BaseModel):
 # ---------- Autenticación ----------
 class LoginEntrada(BaseModel):
     correo: str = Field(examples=["estudiante01@uide.edu.ec"])
+    clave: str = Field(min_length=1, examples=["siat2026"])
 
 
 class Usuario(BaseModel):

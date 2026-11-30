@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'models/usuario.dart';
+import 'screens/en_construccion_screen.dart';
+import 'screens/login_screen.dart';
 import 'screens/mis_tutorias_screen.dart';
+import 'sesion.dart';
+import 'tema/siat_tema.dart';
 
 void main() => runApp(const SiatApp());
 
@@ -10,14 +15,65 @@ class SiatApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'SIAT',
+      title: 'SIAT-Loja',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0B6E70)),
-        useMaterial3: true,
+      theme: temaSiat(),
+      home: const _Inicio(),
+    );
+  }
+}
+
+/// Punto de entrada: E1 · Inicio de sesión y redirección según el rol.
+class _Inicio extends StatelessWidget {
+  const _Inicio();
+
+  /// Tras iniciar sesión no se debe poder volver al login: pushReplacement.
+  static void _irA(BuildContext context, Widget pantalla) {
+    Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => pantalla));
+  }
+
+  /// Al cerrar sesión se borra toda la pila: el gesto atrás no debe volver
+  /// a pantallas del usuario anterior.
+  static void _cerrarSesion(BuildContext context) {
+    Sesion.actual.cerrar();
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const _Inicio()),
+      (_) => false,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LoginScreen(
+      alIniciar: (ctx, usuario) => _irA(
+        ctx,
+        switch (usuario.rol) {
+          Rol.estudiante => Builder(
+              builder: (c) => MisTutoriasScreen(
+                estudianteId: usuario.id,
+                alCerrarSesion: () => _cerrarSesion(c),
+              ),
+            ),
+          Rol.docente => Builder(
+              builder: (c) => EnConstruccionScreen(
+                titulo: 'Solicitudes',
+                detalle: 'Hola, ${usuario.nombre}. El recorrido del tutor (T1–T5) '
+                    'está en construcción.',
+                alSalir: () => _cerrarSesion(c),
+              ),
+            ),
+        },
       ),
-      // Fase I: cada integrante prueba su pantalla por separado.
-      home: const MisTutoriasScreen(),
+      alAdministracion: (ctx) => _irA(
+        ctx,
+        Builder(
+          builder: (c) => EnConstruccionScreen(
+            titulo: 'Administración',
+            detalle: 'El panel de administración (A1–A4) está en construcción.',
+            alSalir: () => _cerrarSesion(c),
+          ),
+        ),
+      ),
     );
   }
 }

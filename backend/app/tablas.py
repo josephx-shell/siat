@@ -25,6 +25,7 @@ class Estudiante(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     correo: Mapped[str] = mapped_column(String(120), unique=True)
+    clave_hash: Mapped[str] = mapped_column(String(200))
     nombre: Mapped[str] = mapped_column(String(120))
     carrera: Mapped[str] = mapped_column(String(80))
     semestre: Mapped[int]
@@ -38,6 +39,7 @@ class Docente(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     correo: Mapped[str] = mapped_column(String(120), unique=True)
+    clave_hash: Mapped[str] = mapped_column(String(200))
     nombre: Mapped[str] = mapped_column(String(120))
 
     horarios: Mapped[List["Horario"]] = relationship(back_populates="docente")

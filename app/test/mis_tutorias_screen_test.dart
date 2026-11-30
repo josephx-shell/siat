@@ -9,10 +9,10 @@ class _ServicioFalso extends TutoriaService {
   _ServicioFalso(this.respuesta);
 
   @override
-  Future<List<Tutoria>> obtenerTutorias({int estudianteId = 1}) => respuesta();
+  Future<List<Tutoria>> obtenerTutorias({required int estudianteId}) => respuesta();
 }
 
-Widget _app(TutoriaService s) => MaterialApp(home: MisTutoriasScreen(servicio: s));
+Widget _app(TutoriaService s) => MaterialApp(home: MisTutoriasScreen(estudianteId: 1, servicio: s));
 
 Tutoria _tutoria({String estado = 'Aceptada', bool? asistio}) => Tutoria(
       id: 1,
@@ -45,14 +45,14 @@ void main() {
   testWidgets('muestra el estado vacío', (tester) async {
     await tester.pumpWidget(_app(_ServicioFalso(() async => [])));
     await tester.pumpAndSettle();
-    expect(find.text('Aún no tienes tutorías'), findsOneWidget);
+    expect(find.text('Aún no tienes tutorías programadas'), findsOneWidget);
   });
 
   testWidgets('muestra el error y permite reintentar', (tester) async {
     await tester.pumpWidget(
         _app(_ServicioFalso(() async => throw Exception('Sin conexión'))));
     await tester.pumpAndSettle();
-    expect(find.text('No pudimos cargar tus tutorías'), findsOneWidget);
+    expect(find.text('No pudimos cargar tus datos'), findsOneWidget);
     expect(find.text('Reintentar'), findsOneWidget);
   });
 }

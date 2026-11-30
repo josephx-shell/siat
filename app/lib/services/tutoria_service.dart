@@ -15,7 +15,7 @@ class TutoriaService {
             ));
 
   /// GET /estudiantes/{id}/tutorias → tutorías del estudiante, de la más reciente a la más antigua.
-  Future<List<Tutoria>> obtenerTutorias({int estudianteId = estudianteIdPrueba}) async {
+  Future<List<Tutoria>> obtenerTutorias({required int estudianteId}) async {
     try {
       final respuesta = await _dio.get<List<dynamic>>(
         '/estudiantes/$estudianteId/tutorias',
@@ -28,6 +28,20 @@ class TutoriaService {
           .map((e) => Tutoria.fromJson(e as Map<String, dynamic>))
           .toList();
     } on DioException catch (e) {
+      throw Exception(_mensaje(e));
+    }
+  }
+
+  /// PATCH /tutorias/{id}/cancelar → la tutoría ya cancelada.
+  Future<Tutoria> cancelarTutoria(int tutoriaId) async {
+    try {
+      final respuesta =
+          await _dio.patch<Map<String, dynamic>>('/tutorias/$tutoriaId/cancelar');
+      return Tutoria.fromJson(respuesta.data!);
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 400) {
+        throw Exception('Esta tutoría ya no se puede cancelar.');
+      }
       throw Exception(_mensaje(e));
     }
   }

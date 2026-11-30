@@ -124,6 +124,34 @@ cd app && flutter test
 
 ---
 
+## Diagrama de navegación
+
+### App del estudiante (Joseph)
+
+```
+┌──────────────┐  pushReplacement            ┌──────────────────┐  push(MaterialPageRoute)     ┌────────────────────┐
+│ E1 · Login   │ ──────────────────────────▶ │  Mis tutorías    │ ───────────────────────────▶ │ Detalle de tutoría │
+│              │  Usuario (id, rol, nombre)  │  (lista)         │  Tutoria (constructor,       │  [Cancelar tutoría]│
+└──────────────┘  · no se vuelve al login    │                  │   required)                  │                    │
+       ▲                                     │                  │ ◀─────────────────────────── │                    │
+       │  pushAndRemoveUntil                 │                  │  pop(Tutoria actualizada)    │                    │
+       └──────────────────────────────────── │                  │  o null si no cambió nada    │                    │
+          cerrar sesión · borra la pila      └──────────────────┘  (flecha y gesto atrás)      └────────────────────┘
+                                                      │
+                                                      └─ SnackBar «Tutoría … cancelada» en la lista
+```
+
+| Dato que cambia | Dónde vive | Cómo se entera la otra pantalla |
+|---|---|---|
+| Estado de la tutoría (p. ej. `Cancelada`) | `_tutoria` en el `State` del detalle | El detalle la devuelve con `pop(valor)`; la lista la recibe con `await push`, comprueba `mounted` y reemplaza el elemento en `_tutorias`. |
+| Lista de tutorías | `_tutorias` en el `State` de «Mis tutorías» | Se carga de la API al abrir y se actualiza al volver del detalle. |
+
+### Web del docente (Angel)
+
+_Pendiente._
+
+---
+
 ## Modelo de IA (resumen)
 
 - **Tarea:** clasificación binaria, asiste o no asiste. El docente ve la probabilidad como riesgo bajo, medio o alto.
