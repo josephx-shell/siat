@@ -84,6 +84,23 @@ void main() {
     expect(Sesion.actual.usuario?.correo, 'estudiante01@uide.edu.ec');
   });
 
+  testWidgets('PopScope: con cambios sin enviar pide confirmación', (tester) async {
+    await abrir(tester);
+    await tester.enterText(find.byKey(const Key('campo-correo')), 'estudiante01@uide.edu.ec');
+    await tester.pump(); // reconstruye PopScope con canPop=false
+
+    // Retroceso del sistema con cambios: no sale; muestra diálogo.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('¿Descartar lo que escribiste?'), findsOneWidget);
+
+    // Cancelar el diálogo deja el formulario intacto.
+    await tester.tap(find.text('Seguir editando'));
+    await tester.pumpAndSettle();
+    expect(find.text('¿Descartar lo que escribiste?'), findsNothing);
+    expect(find.byType(LoginScreen), findsOneWidget);
+  });
+
   testWidgets('el botón «Soy tutor» entra con la cuenta de demostración', (tester) async {
     final (auth, ingresos) = await abrir(tester);
     await tester.tap(find.text('Soy tutor'));

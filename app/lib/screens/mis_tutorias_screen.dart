@@ -35,6 +35,14 @@ class _MisTutoriasScreenState extends State<MisTutoriasScreen> {
   /// Evita abrir dos detalles con un doble toque.
   bool _abriendoDetalle = false;
 
+  /// Contrato de navegación (Opción A de GPE S4): `abrirDetalle`.
+  ///
+  /// `Navigator.push` entrega el objeto por constructor; al volver recibe
+  /// `Tutoria?` con `await`: la `Tutoria` actualizada si cambió algo o `null`
+  /// si no. Se comprueba `context.mounted` antes de `setState` y antes del
+  /// `SnackBar`. Mientras hay una navegación en curso, no abre otra.
+  Future<void> abrirDetalle(Tutoria tutoria) => _abrirDetalle(tutoria);
+
   @override
   void initState() {
     super.initState();
@@ -49,27 +57,33 @@ class _MisTutoriasScreenState extends State<MisTutoriasScreen> {
   void _recargar() => setState(() => _futuro = _cargar());
 
   Future<void> _abrirDetalle(Tutoria tutoria) async {
-    if (_abriendoDetalle) return;
+    if (_abriendoDetalle) return; // doble toque: un solo detalle
     _abriendoDetalle = true;
+    final Tutoria? actualizada;
+    try {
+      actualizada = await Navigator.of(context).push<Tutoria>(
+        MaterialPageRoute(
+          builder: (_) => DetalleTutoriaScreen(tutoria: tutoria, servicio: _servicio),
+        ),
+      );
+    } finally {
+      _abriendoDetalle = false; // el cerrojo se libera siempre
+    }
 
-    final actualizada = await Navigator.of(context).push<Tutoria>(
-      MaterialPageRoute(
-        builder: (_) => DetalleTutoriaScreen(tutoria: tutoria, servicio: _servicio),
-      ),
-    );
-    _abriendoDetalle = false;
-
-    // En un State, `mounted` es el equivalente de context.mounted.
-    if (!mounted) return; // la lista pudo cerrarse mientras tanto
+    // La lista pudo cerrarse mientras el detalle estaba abierto.
+    // En un State, `mounted` es `context.mounted`.
+    if (!context.mounted || !mounted) return;
     if (actualizada == null) return; // volvió sin cambios
+    final cambiada = actualizada;
 
     setState(() {
-      final i = _tutorias.indexWhere((t) => t.id == actualizada.id);
-      if (i != -1) _tutorias[i] = actualizada;
+      final i = _tutorias.indexWhere((t) => t.id == cambiada.id);
+      if (i != -1) _tutorias[i] = cambiada;
     });
     // El mensaje se muestra aquí, en la pantalla que sigue viva.
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Tutoría de ${actualizada.materia} ${actualizada.estado.toLowerCase()}')),
+      SnackBar(content: Text('Tutoría de ${cambiada.materia} ${cambiada.estado.toLowerCase()}')),
     );
   }
 
@@ -106,7 +120,7 @@ class _MisTutoriasScreenState extends State<MisTutoriasScreen> {
               itemCount: _tutorias.length,
               itemBuilder: (_, i) => TarjetaTutoria(
                 tutoria: _tutorias[i],
-                onTap: () => _abrirDetalle(_tutorias[i]),
+                onTap: () => abrirDetalle(_tutorias[i]),
               ),
             ),
           );

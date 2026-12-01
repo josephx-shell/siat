@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../models/usuario.dart';
@@ -40,11 +41,49 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _ocultarClave = true;
   String? _error;
 
+  /// Hay cambios sin enviar (correo o contraseña escritos).
+  bool get _hayCambios => _correo.text.trim().isNotEmpty || _clave.text.trim().isNotEmpty;
+
+  @override
+  void initState() {
+    super.initState();
+    _correo.addListener(_alCambiarTexto);
+    _clave.addListener(_alCambiarTexto);
+  }
+
+  void _alCambiarTexto() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void dispose() {
+    _correo.removeListener(_alCambiarTexto);
+    _clave.removeListener(_alCambiarTexto);
     _correo.dispose();
     _clave.dispose();
     super.dispose();
+  }
+
+  /// PopScope del formulario: preguntar antes de perder lo escrito.
+  Future<bool> _confirmarDescartar() async {
+    final descartar = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('¿Descartar lo que escribiste?'),
+        content: const Text('Si sales, perderás los datos del formulario.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Seguir editando'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Descartar'),
+          ),
+        ],
+      ),
+    );
+    return descartar ?? false;
   }
 
   Future<void> _iniciar({String? correo, String? clave}) async {
@@ -73,7 +112,23 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return PopScope(
+      // Sin cambios: retroceso normal. Con cambios sin enviar: confirmación.
+      canPop: !_hayCambios,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop || !_hayCambios) return;
+        final salir = await _confirmarDescartar();
+        if (!salir) return;
+        if (!context.mounted || !mounted) return; // seguimos vivos tras el diálogo
+        // El formulario no pide permiso dos veces; salir limpia lo que haya.
+        final nav = Navigator.of(context);
+        if (nav.canPop()) {
+          nav.pop(); // login no es la raíz aquí: salir del formulario
+        } else {
+          SystemNavigator.pop(); // E1 es la raíz: cerrar la app
+        }
+      },
+      child: Scaffold(
       backgroundColor: SiatColores.tarjeta,
       body: SafeArea(
         top: false,
@@ -199,6 +254,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

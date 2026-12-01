@@ -146,6 +146,62 @@ cd app && flutter test
 | Estado de la tutoría (p. ej. `Cancelada`) | `_tutoria` en el `State` del detalle | El detalle la devuelve con `pop(valor)`; la lista la recibe con `await push`, comprueba `mounted` y reemplaza el elemento en `_tutorias`. |
 | Lista de tutorías | `_tutorias` en el `State` de «Mis tutorías» | Se carga de la API al abrir y se actualiza al volver del detalle. |
 
+### GPE S4 · Angel Medina (manejo de estado y navegación)
+
+Retomando mi pantalla de la semana 3 refactorizada en GTA S4 (`Mis tutorías`):
+
+```
+┌──────────────┐  pushReplacement (no volver)     ┌──────────────────┐
+│ E1 · Login   │ ───────────────────────────────▶ │  Mis tutorías    │
+│ (Form +      │  Usuario (id, rol, nombre,       │  (lista)         │
+│  PopScope:   │  correo) · login SESION.actual   │  _tutorias +     │
+│  canPop según│  · no vuelve al login            │  _abriendoDetalle│
+│  hay cambios,│                                  │                  │
+│  diálogo)    │                                  │                  │
+└──────────────┘                                  └────────┬─────────┘
+      ▲   ▲   pushAndRemoveUntil((_) => false)             │
+      │   │   cerrar sesión · borra la pila                │ push(MaterialPageRoute)
+      │   └────────────────────────────────────────────────│   Tutoria (constructor, required)
+      │                                                    │   + no doble apertura
+      │                                                    ▼
+      │                                          ┌────────────────────┐
+      └── pushReplacement / pushAndRemoveUntil   │ DetalleTutoria     │
+          (si aplica)                            │ _tutoria (estado,  │
+                                                 │  en el widget      │
+                                                 │  más bajo) +       │
+                                                 │ _enviando          │
+                                                 │ PopScope<Tutoria>  │
+                                                 │ canPop: !_cambio   │
+                                                 └────────┬───────────┘
+                                                          │
+                     pop(Tutoria actualizada)             │
+                     o pop() sin valor → null             │
+                     (flecha del AppBar Y gesto atrás)    │
+                                                          ▼
+                                       la lista recibe con `await push`,
+                                       comprueba context.mounted, contempla
+                                       null, actualiza _tutorias (setState)
+                                       + SnackBar en la pantalla que sigue viva
+```
+
+**Dónde vive cada dato que cambia y cómo se entera la otra pantalla**
+
+| Dato que cambia | Dónde vive | Cómo se entera la otra pantalla |
+|---|---|---|
+| Tutoría `tutoria` al entrar al detalle | inmutable (`final`), pasada **por constructor `required`** a `DetalleTutoriaScreen` | no cambia; es la semilla inicial |
+| `_tutoria` (p. ej. `estado: 'Cancelada'`) | `State` del detalle (widget más bajo que la necesita); sobrevive a la rotación | `PopScope` + `Navigator.pop(valor)` al volver; `PopScope.canPop` evita perderlo; la lista la recibe con `await`, comprueba `context.mounted`, contempla `null`, hace `setState` y reemplaza el elemento |
+| `_enviando` (petición a la API en curso) | `State` del detalle | no sale de la pantalla; deshabilita el botón; se restaura tras `await` con `mounted`; `cancelarTutoria` re-lee la tutoría del servidor |
+| `_tutorias` (lista) | `State` de `MisTutoriasScreen` (dueña del dato) | se carga de la API, se actualiza al volver del detalle y con `RefreshIndicator`; `SnackBar` en la pantalla viva |
+| `_abriendoDetalle` | `State` de la lista | no sale; bloquea doble toque; se libera en `finally`; tras `await` se comprueba `mounted` |
+| `_hayCambios` / `_cargando` (formulario E1) | `State` del login | `PopScope.canPop` según haya cambios + diálogo de confirmación; `SystemNavigator.pop`/`Navigator.pop` |
+| `Sesion.actual.usuario` | global `Sesion` | tras login `pushReplacement`; al cerrar `pushAndRemoveUntil` y `Sesion.actual.cerrar()` |
+| `_tutorias` (lista) vs `_tutoria` (detalle) | dos pantallas distintas | no se comparten globalmente; viaja por **constructor** y vuelve por **`pop(valor)`** (Opción A); con tres o más pantallas se evaluaría **`ValueNotifier` + `ValueListenableBuilder`** (Opción B) |
+
+Código relevante: `app/lib/screens/mis_tutorias_screen.dart` (`abrirDetalle` / `_abrirDetalle`), `app/lib/screens/detalle_tutoria_screen.dart` (`PopScope`, `_cancelar`, `_enviando`, `mounted`), `app/lib/screens/login_screen.dart` (`PopScope`, `_hayCambios`), `app/lib/main.dart` (`pushReplacement`, `pushAndRemoveUntil`).
+Pruebas: `app/test/navegacion_detalle_test.dart` (doble toque, flecha, gesto, rotación, salir antes de que responda la API) y `app/test/login_screen_test.dart`. `flutter analyze` limpio · `flutter test` en verde.
+
+**Evidencia (pendiente grabar para Canvas):** video MP4 30–60 s (navegar al detalle, cambiar algo, volver y ver el cambio, gesto atrás) y PDF `GPE_S4_Apellido_Nombre.pdf` con capturas, este diagrama, enlace al commit, código del `push`/`pop` y párrafo de 5–8 líneas. Ver `docs/evidencias.md`.
+
 ### Web del docente (Angel)
 
 _Pendiente._

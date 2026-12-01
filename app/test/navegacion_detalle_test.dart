@@ -105,6 +105,29 @@ void main() {
     expect(find.text('Cancelada'), findsOneWidget);
   });
 
+  testWidgets('girar el teléfono conserva el cambio', (tester) async {
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.physicalSize = const Size(800, 600);
+    addTearDown(tester.view.reset);
+
+    final s = await _abrirLista(tester);
+    await tester.tap(find.text('Estadística'));
+    await tester.pumpAndSettle();
+    await _cancelarEnDetalle(tester, s);
+    expect(find.text('Cancelada'), findsOneWidget);
+
+    // Rotación a horizontal: mismo State, el cambio se conserva.
+    tester.view.physicalSize = const Size(600, 800);
+    await tester.pumpAndSettle();
+    expect(find.byType(DetalleTutoriaScreen), findsOneWidget);
+    expect(find.text('Cancelada'), findsOneWidget);
+
+    // Y al volver, la lista sigue con el cambio.
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Cancelada'), findsOneWidget);
+  });
+
   testWidgets('salir antes de que responda la API no da error', (tester) async {
     final s = await _abrirLista(tester);
     await tester.tap(find.text('Estadística'));
