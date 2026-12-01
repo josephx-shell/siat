@@ -6,9 +6,8 @@ App móvil para **solicitar, agendar, registrar y dar seguimiento a las tutoría
 
 | | |
 |---|---|
-| **Grupo** | [N] |
+| **Grupo** | 7 |
 | **Integrantes** | Angel Medina · Joseph Cartuche |
-| **Cliente** | [Coordinación académica UIDE — nombre y cargo del contacto] |
 | **Estado** | Fase I: pantallas individuales con API, backend local y primer modelo entrenado |
 
 ---

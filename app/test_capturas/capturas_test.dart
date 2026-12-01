@@ -23,6 +23,13 @@ class _Servicio extends TutoriaService {
 
   @override
   Future<List<Tutoria>> obtenerTutorias({required int estudianteId}) => respuesta();
+
+  @override
+  Future<Tutoria> cancelarTutoria(int tutoriaId) async {
+    final t = _datos.firstWhere((t) => t.id == tutoriaId);
+    return _t(t.id, t.materia, t.tema, 'Cancelada', t.inicio,
+        modalidad: t.modalidad, docente: t.docenteNombre);
+  }
 }
 
 class _AuthNada extends AuthService {
@@ -128,5 +135,35 @@ void main() {
     await capturar(
         t, MisTutoriasScreen(estudianteId: 1, servicio: _Servicio(() async => _datos)),
         'joseph-datos');
+  });
+
+  testWidgets('GPE S4 · lista → detalle → cancelar → volver', (t) async {
+    t.view.devicePixelRatio = 2;
+    t.view.physicalSize = const Size(390 * 2, 844 * 2);
+    addTearDown(t.view.reset);
+    await t.pumpWidget(MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: temaSiat(),
+      home: MisTutoriasScreen(estudianteId: 1, servicio: _Servicio(() async => [..._datos])),
+    ));
+    await t.pumpAndSettle();
+    Future<void> foto(String nombre) => expectLater(
+        find.byType(MaterialApp), matchesGoldenFile('../../docs/capturas/$nombre.png'));
+
+    await t.tap(find.text('Estructuras de Datos'));
+    await t.pumpAndSettle();
+    await foto('s4-1-detalle');
+
+    await t.tap(find.text('Cancelar tutoría'));
+    await t.pumpAndSettle();
+    await foto('s4-2-confirmar');
+
+    await t.tap(find.text('Sí, cancelar'));
+    await t.pumpAndSettle();
+    await foto('s4-3-cancelada');
+
+    await t.tap(find.byType(BackButton));
+    await t.pumpAndSettle(const Duration(milliseconds: 100));
+    await foto('s4-4-lista-actualizada');
   });
 }
