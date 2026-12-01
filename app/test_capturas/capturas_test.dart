@@ -15,7 +15,7 @@ import 'package:siat_app/screens/login_screen.dart';
 import 'package:siat_app/screens/mis_tutorias_screen.dart';
 import 'package:siat_app/services/auth_service.dart';
 import 'package:siat_app/services/tutoria_service.dart';
-import 'package:siat_app/tema/siat_tema.dart';
+import 'package:siat_app/tema/tema_app.dart';
 
 class _Servicio extends TutoriaService {
   final Future<List<Tutoria>> Function() respuesta;
@@ -84,7 +84,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: temaSiat(),
+      theme: temaClaro,
       home: pantalla,
     ));
     if (esperar) {

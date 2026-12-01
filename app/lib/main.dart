@@ -5,7 +5,7 @@ import 'screens/en_construccion_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/mis_tutorias_screen.dart';
 import 'sesion.dart';
-import 'tema/siat_tema.dart';
+import 'tema/tema_app.dart';
 
 void main() => runApp(const SiatApp());
 
@@ -17,7 +17,13 @@ class SiatApp extends StatelessWidget {
     return MaterialApp(
       title: 'SIAT-Loja',
       debugShowCheckedModeBanner: false,
-      theme: temaSiat(),
+      // Tema del proyecto · GPE S6: una sola semilla (color del cliente),
+      // misma función para claro y oscuro.
+      // `ThemeMode.system` sigue el modo del sistema (cortina de ajustes
+      // rápidos); el cambio reconstruye los temas sin perder `State`.
+      theme: temaClaro,
+      darkTheme: temaOscuro,
+      themeMode: ThemeMode.system,
       home: const _Inicio(),
     );
   }
