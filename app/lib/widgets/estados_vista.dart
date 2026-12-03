@@ -1,21 +1,23 @@
 import 'package:flutter/material.dart';
 
-import '../tema/siat_tema.dart';
-
-/// Estado 1: mientras se consulta la API.
+/// Estado 1: mientras se consulta la API. GPE S6: roles + textTheme, scroll.
 class EstadoCargando extends StatelessWidget {
   const EstadoCargando({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CircularProgressIndicator(),
-          SizedBox(height: 16),
-          Text('Cargando tus tutorías…', style: TextStyle(color: Colors.grey)),
-        ],
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const CircularProgressIndicator(),
+            const SizedBox(height: 16),
+            Text('Cargando tus tutorías…',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+          ],
+        ),
       ),
     );
   }
@@ -37,7 +39,8 @@ class EstadoError extends StatelessWidget {
   Widget build(BuildContext context) {
     return _Centrado(
       icono: Icons.cloud_off,
-      color: SiatColores.error,
+      // Rol `error`, no color suelto.
+      color: Theme.of(context).colorScheme.error,
       titulo: 'No pudimos cargar tus datos',
       detalle: mensaje,
       accion: FilledButton.icon(
@@ -59,7 +62,7 @@ class EstadoVacio extends StatelessWidget {
   Widget build(BuildContext context) {
     return _Centrado(
       icono: Icons.event_available,
-      color: SiatColores.primario,
+      color: Theme.of(context).colorScheme.primary,
       titulo: 'Aún no tienes tutorías programadas',
       detalle: 'Cuando solicites una, verás aquí la fecha y el lugar.',
       accion: OutlinedButton(onPressed: onRecargar, child: const Text('Actualizar')),
@@ -84,7 +87,10 @@ class _Centrado extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final texto = Theme.of(context).textTheme;
     return Center(
+      // SafeArea lo aplica la pantalla; aquí solo scroll + padding.
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -92,11 +98,12 @@ class _Centrado extends StatelessWidget {
           children: [
             Icon(icono, size: 72, color: color),
             const SizedBox(height: 16),
-            Text(titulo,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleLarge),
+            Text(titulo, textAlign: TextAlign.center, style: texto.titleLarge),
             const SizedBox(height: 8),
-            Text(detalle, textAlign: TextAlign.center, style: const TextStyle(color: Colors.grey)),
+            // Texto secundario por rol `onSurfaceVariant`.
+            Text(detalle,
+                textAlign: TextAlign.center,
+                style: texto.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
             const SizedBox(height: 20),
             accion,
           ],
