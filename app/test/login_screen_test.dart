@@ -38,6 +38,7 @@ void main() {
         servicio: auth,
         alIniciar: (_, u) => ingresos.add(u),
         alAdministracion: (_) {},
+        cuentaDemo: const CuentaDemo(correo: 'docente01@uide.edu.ec', clave: 'siat2026'),
       ),
     ));
     return (auth, ingresos);
@@ -107,5 +108,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(auth.correoRecibido, 'docente01@uide.edu.ec');
     expect(ingresos.single.rol, Rol.docente);
+  });
+
+  testWidgets('sin --dart-define no aparece «Soy tutor» (GTA S6 · eje 7)', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: LoginScreen(alIniciar: (_, _) {}, alAdministracion: (_) {}),
+    ));
+    expect(find.text('Soy tutor'), findsNothing);
+    expect(find.text('Iniciar sesión'), findsOneWidget);
   });
 }

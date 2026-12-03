@@ -7,9 +7,26 @@ import '../services/auth_service.dart';
 import '../sesion.dart';
 import '../tema/tema_app.dart';
 
-/// Correos de las cuentas de demostración (datos ficticios del backend).
-const _correoDemoTutor = 'docente01@uide.edu.ec';
-const _claveDemo = 'siat2026';
+/// Cuenta del acceso de demostración «Soy tutor».
+///
+/// GTA S6 · eje 7: la contraseña ya no está escrita en el código. Se pasa al
+/// compilar, solo en desarrollo:
+/// `flutter run --dart-define=DEMO_CORREO=... --dart-define=DEMO_CLAVE=...`
+/// Si no se definen, el botón «Soy tutor» no aparece.
+class CuentaDemo {
+  final String correo;
+  final String clave;
+
+  const CuentaDemo({required this.correo, required this.clave});
+
+  /// Lee la cuenta de las variables de compilación; `null` si faltan.
+  static CuentaDemo? desdeEntorno() {
+    const correo = String.fromEnvironment('DEMO_CORREO');
+    const clave = String.fromEnvironment('DEMO_CLAVE');
+    if (correo.isEmpty || clave.isEmpty) return null;
+    return const CuentaDemo(correo: correo, clave: clave);
+  }
+}
 
 /// E1 · Inicio de sesión (Figma: SIAT-Loja · Prototipo móvil).
 class LoginScreen extends StatefulWidget {
@@ -21,11 +38,15 @@ class LoginScreen extends StatefulWidget {
   /// Botón «Administración» del acceso de demostración.
   final void Function(BuildContext context) alAdministracion;
 
+  /// Cuenta de demostración; si es `null` se lee de `--dart-define`.
+  final CuentaDemo? cuentaDemo;
+
   const LoginScreen({
     super.key,
     this.servicio,
     required this.alIniciar,
     required this.alAdministracion,
+    this.cuentaDemo,
   });
 
   @override
@@ -34,6 +55,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   late final AuthService _servicio = widget.servicio ?? AuthService();
+  late final CuentaDemo? _demo = widget.cuentaDemo ?? CuentaDemo.desdeEntorno();
   final _formulario = GlobalKey<FormState>();
   final _correo = TextEditingController();
   final _clave = TextEditingController();
@@ -232,12 +254,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   spacing: SiatEspacio.s8,
                   runSpacing: SiatEspacio.s8,
                   children: [
-                    OutlinedButton(
-                      onPressed: _cargando
-                          ? null
-                          : () => _iniciar(correo: _correoDemoTutor, clave: _claveDemo),
-                      child: const Text('Soy tutor'),
-                    ),
+                    if (_demo case final demo?)
+                      OutlinedButton(
+                        onPressed: _cargando
+                            ? null
+                            : () => _iniciar(correo: demo.correo, clave: demo.clave),
+                        child: const Text('Soy tutor'),
+                      ),
                     OutlinedButton(
                       onPressed: _cargando ? null : () => widget.alAdministracion(context),
                       child: const Text('Administración'),
