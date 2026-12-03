@@ -2,8 +2,10 @@ import 'package:dio/dio.dart';
 
 import '../config.dart';
 import '../models/tutoria.dart';
+import '../repositories/tutoria_repository.dart';
 
-class TutoriaService {
+/// Implementación HTTP (Dio) de [TutoriaRepository].
+class TutoriaService implements TutoriaRepository {
   final Dio _dio;
 
   TutoriaService({Dio? dio})
@@ -15,6 +17,7 @@ class TutoriaService {
             ));
 
   /// GET /estudiantes/{id}/tutorias → tutorías del estudiante, de la más reciente a la más antigua.
+  @override
   Future<List<Tutoria>> obtenerTutorias({required int estudianteId}) async {
     try {
       final respuesta = await _dio.get<List<dynamic>>(
@@ -33,6 +36,7 @@ class TutoriaService {
   }
 
   /// PATCH /tutorias/{id}/cancelar → la tutoría ya cancelada.
+  @override
   Future<Tutoria> cancelarTutoria(int tutoriaId) async {
     try {
       final respuesta =

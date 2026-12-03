@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/tutoria.dart';
+import '../repositories/tutoria_repository.dart';
 import '../services/tutoria_service.dart';
 import '../widgets/tarjeta_tutoria.dart';
 
@@ -11,7 +12,7 @@ import '../widgets/tarjeta_tutoria.dart';
 /// `pop(valor)`; si no cambió nada, vuelve con `null`.
 class DetalleTutoriaScreen extends StatefulWidget {
   final Tutoria tutoria;
-  final TutoriaService? servicio;
+  final TutoriaRepository? servicio;
 
   const DetalleTutoriaScreen({super.key, required this.tutoria, this.servicio});
 
@@ -20,7 +21,7 @@ class DetalleTutoriaScreen extends StatefulWidget {
 }
 
 class _DetalleTutoriaScreenState extends State<DetalleTutoriaScreen> {
-  late final TutoriaService _servicio = widget.servicio ?? TutoriaService();
+  late final TutoriaRepository _servicio = widget.servicio ?? TutoriaService();
 
   /// Estado que cambia. Vive aquí, en el widget más bajo que lo necesita.
   late Tutoria _tutoria = widget.tutoria;

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../models/tutoria.dart';
+import '../repositories/tutoria_repository.dart';
 import '../services/tutoria_service.dart';
+import '../view_models/mis_tutorias_view_model.dart';
 import '../widgets/estados_vista.dart';
 import '../widgets/tarjeta_tutoria.dart';
 import 'detalle_tutoria_screen.dart';
@@ -9,9 +12,14 @@ import 'detalle_tutoria_screen.dart';
 /// Pantalla principal · "Mis tutorías" del estudiante (GPE S6: adaptable).
 ///
 /// Temporal hasta construir E2 · Inicio del Figma.
-class MisTutoriasScreen extends StatefulWidget {
+///
+/// GTA S6 · ejes 3 y 5: la pantalla crea el [MisTutoriasViewModel] con un
+/// `ChangeNotifierProvider` y le entrega el repositorio. La lista y su carga
+/// viven en el view model; aquí solo queda el estado de la interfaz
+/// (pestaña activa y cerrojo del doble toque).
+class MisTutoriasScreen extends StatelessWidget {
   final int estudianteId;
-  final TutoriaService? servicio;
+  final TutoriaRepository? servicio;
   final VoidCallback? alCerrarSesion;
 
   const MisTutoriasScreen({
@@ -22,15 +30,27 @@ class MisTutoriasScreen extends StatefulWidget {
   });
 
   @override
-  State<MisTutoriasScreen> createState() => _MisTutoriasScreenState();
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      create: (_) => MisTutoriasViewModel(
+        repositorio: servicio ?? TutoriaService(),
+        estudianteId: estudianteId,
+      )..cargar(),
+      child: _MisTutoriasVista(alCerrarSesion: alCerrarSesion),
+    );
+  }
 }
 
-class _MisTutoriasScreenState extends State<MisTutoriasScreen> {
-  late final TutoriaService _servicio = widget.servicio ?? TutoriaService();
-  late Future<void> _futuro;
+class _MisTutoriasVista extends StatefulWidget {
+  final VoidCallback? alCerrarSesion;
 
-  /// La lista vive aquí: es la dueña del dato y la que se actualiza al volver.
-  List<Tutoria> _tutorias = [];
+  const _MisTutoriasVista({this.alCerrarSesion});
+
+  @override
+  State<_MisTutoriasVista> createState() => _MisTutoriasVistaState();
+}
+
+class _MisTutoriasVistaState extends State<_MisTutoriasVista> {
 
   /// Evita abrir dos detalles con un doble toque.
   bool _abriendoDetalle = false;
@@ -52,29 +72,16 @@ class _MisTutoriasScreenState extends State<MisTutoriasScreen> {
   /// `Tutoria?` con `await`: la `Tutoria` actualizada si cambió algo o `null`
   /// si no. Se comprueba `context.mounted` antes de `setState` y antes del
   /// `SnackBar`. Mientras hay una navegación en curso, no abre otra.
-  Future<void> abrirDetalle(Tutoria tutoria) => _abrirDetalle(tutoria);
-
-  @override
-  void initState() {
-    super.initState();
-    _futuro = _cargar();
-  }
-
-  Future<void> _cargar() async {
-    final lista = await _servicio.obtenerTutorias(estudianteId: widget.estudianteId);
-    _tutorias = lista;
-  }
-
-  void _recargar() => setState(() => _futuro = _cargar());
-
-  Future<void> _abrirDetalle(Tutoria tutoria) async {
+  Future<void> abrirDetalle(Tutoria tutoria) async {
     if (_abriendoDetalle) return; // doble toque: un solo detalle
     _abriendoDetalle = true;
+    // `read`: solo se usa el view model para actuar, no para redibujar.
+    final vm = context.read<MisTutoriasViewModel>();
     final Tutoria? actualizada;
     try {
       actualizada = await Navigator.of(context).push<Tutoria>(
         MaterialPageRoute(
-          builder: (_) => DetalleTutoriaScreen(tutoria: tutoria, servicio: _servicio),
+          builder: (_) => DetalleTutoriaScreen(tutoria: tutoria, servicio: vm.repositorio),
         ),
       );
     } finally {
@@ -82,17 +89,12 @@ class _MisTutoriasScreenState extends State<MisTutoriasScreen> {
     }
 
     // La lista pudo cerrarse mientras el detalle estaba abierto.
-    // En un State, `mounted` es `context.mounted`.
-    if (!context.mounted || !mounted) return;
+    if (!mounted) return;
     if (actualizada == null) return; // volvió sin cambios
     final cambiada = actualizada;
 
-    setState(() {
-      final i = _tutorias.indexWhere((t) => t.id == cambiada.id);
-      if (i != -1) _tutorias[i] = cambiada;
-    });
+    vm.reemplazar(cambiada); // el view model avisa y la lista se redibuja
     // El mensaje se muestra aquí, en la pantalla que sigue viva.
-    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('Tutoría de ${cambiada.materia} ${cambiada.estado.toLowerCase()}')),
     );
@@ -219,33 +221,27 @@ class _MisTutoriasScreenState extends State<MisTutoriasScreen> {
 
   /// Cuerpo de la pestaña «Tutorías»: lista remota con sus estados.
   Widget _construirLista(BuildContext context) {
-    return FutureBuilder<void>(
-      future: _futuro,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
-          return const EstadoCargando();
-        }
-        if (snapshot.hasError) {
-          return EstadoError(onReintentar: _recargar);
-        }
-        if (_tutorias.isEmpty) {
-          return EstadoVacio(onRecargar: _recargar);
-        }
-        return RefreshIndicator(
-          onRefresh: () async => _recargar(),
+    // `watch`: esta parte se redibuja cada vez que el view model avisa.
+    final vm = context.watch<MisTutoriasViewModel>();
+    final tutorias = vm.tutorias;
+    return switch (vm.estado) {
+      EstadoCarga.cargando => const EstadoCargando(),
+      EstadoCarga.error => EstadoError(onReintentar: vm.cargar),
+      EstadoCarga.listo when tutorias.isEmpty => EstadoVacio(onRecargar: vm.cargar),
+      EstadoCarga.listo => RefreshIndicator(
+          onRefresh: vm.cargar,
           // ListView: con letra al máximo, horizontal o teclado abierto el
           // contenido se desplaza; nada queda recortado ni desbordado.
           child: ListView.builder(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            itemCount: _tutorias.length,
+            itemCount: tutorias.length,
             itemBuilder: (_, i) => TarjetaTutoria(
-              tutoria: _tutorias[i],
-              onTap: () => abrirDetalle(_tutorias[i]),
+              tutoria: tutorias[i],
+              onTap: () => abrirDetalle(tutorias[i]),
             ),
           ),
-        );
-      },
-    );
+        ),
+    };
   }
 }
 
