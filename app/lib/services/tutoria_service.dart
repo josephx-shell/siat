@@ -14,6 +14,9 @@ class TutoriaService {
               receiveTimeout: const Duration(seconds: 8),
             ));
 
+  /// Libera el cliente HTTP. Lo llama el State dueño del servicio en dispose.
+  void cerrar() => _dio.close();
+
   /// GET /estudiantes/{id}/tutorias → tutorías del estudiante, de la más reciente a la más antigua.
   Future<List<Tutoria>> obtenerTutorias({required int estudianteId}) async {
     try {

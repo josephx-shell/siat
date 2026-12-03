@@ -2,13 +2,18 @@ import 'package:flutter/material.dart';
 
 import '../models/tutoria.dart';
 import '../services/tutoria_service.dart';
-import '../widgets/tarjeta_tutoria.dart';
+import '../utils/formato_fecha.dart';
+import '../widgets/boton_cancelar_tutoria.dart';
+import '../widgets/chip_estado.dart';
 
 /// Detalle de una tutoría del estudiante.
 ///
 /// Recibe la tutoría por el constructor. Si el estudiante la cancela, al volver
 /// (flecha del AppBar o gesto del sistema) devuelve la tutoría actualizada con
 /// `pop(valor)`; si no cambió nada, vuelve con `null`.
+///
+/// Es Stateful por la tutoría actual (_tutoria): la usan el chip, las filas,
+/// el botón y PopScope. El «enviando» bajó a BotonCancelarTutoria.
 class DetalleTutoriaScreen extends StatefulWidget {
   final Tutoria tutoria;
   final TutoriaService? servicio;
@@ -22,49 +27,16 @@ class DetalleTutoriaScreen extends StatefulWidget {
 class _DetalleTutoriaScreenState extends State<DetalleTutoriaScreen> {
   late final TutoriaService _servicio = widget.servicio ?? TutoriaService();
 
-  /// Estado que cambia. Vive aquí, en el widget más bajo que lo necesita.
   late Tutoria _tutoria = widget.tutoria;
-  bool _enviando = false;
 
   /// Hubo un cambio que la lista debe recibir.
   bool get _cambio => !identical(_tutoria, widget.tutoria);
 
-  Future<void> _cancelar() async {
-    final confirmar = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('¿Cancelar la tutoría?'),
-        content: Text('Se liberará el horario de ${_tutoria.materia} con '
-            '${_tutoria.docenteNombre}.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('No'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Sí, cancelar'),
-          ),
-        ],
-      ),
-    );
-    if (confirmar != true || !mounted) return;
-
-    setState(() => _enviando = true);
-    try {
-      final actualizada = await _servicio.cancelarTutoria(_tutoria.id);
-      if (!mounted) return; // el usuario pudo salir mientras se enviaba
-      setState(() {
-        _tutoria = actualizada;
-        _enviando = false;
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() => _enviando = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
-      );
-    }
+  @override
+  void dispose() {
+    // Solo se cierra si lo creó esta pantalla; el de la lista lo cierra la lista.
+    if (widget.servicio == null) _servicio.cerrar();
+    super.dispose();
   }
 
   @override
@@ -86,8 +58,7 @@ class _DetalleTutoriaScreenState extends State<DetalleTutoriaScreen> {
             Row(
               children: [
                 Expanded(
-                  child: Text(t.materia,
-                      style: Theme.of(context).textTheme.headlineSmall),
+                  child: Text(t.materia, style: Theme.of(context).textTheme.headlineSmall),
                 ),
                 ChipEstado(tutoria: t),
               ],
@@ -95,49 +66,26 @@ class _DetalleTutoriaScreenState extends State<DetalleTutoriaScreen> {
             const SizedBox(height: 12),
             Text(t.tema, style: Theme.of(context).textTheme.bodyLarge),
             const Divider(height: 32),
-            _Fila(icono: Icons.event, titulo: 'Fecha', valor: _fecha(t.inicio)),
+            _Fila(icono: Icons.event, titulo: 'Fecha', valor: fechaLarga(t.inicio)),
             _Fila(
               icono: t.modalidad == 'Virtual' ? Icons.videocam : Icons.place,
               titulo: 'Modalidad',
               valor: '${t.modalidad} · ${t.duracionMin} min',
             ),
             _Fila(icono: Icons.person, titulo: 'Tutor', valor: t.docenteNombre),
-            _Fila(
-                icono: Icons.signal_cellular_alt,
-                titulo: 'Dificultad',
-                valor: t.nivelDificultad),
+            _Fila(icono: Icons.signal_cellular_alt, titulo: 'Dificultad', valor: t.nivelDificultad),
             const SizedBox(height: 24),
             if (t.sePuedeCancelar)
-              OutlinedButton.icon(
-                // Deshabilitado mientras se envía: evita dos peticiones.
-                onPressed: _enviando ? null : _cancelar,
-                icon: _enviando
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.event_busy),
-                label: Text(_enviando ? 'Cancelando…' : 'Cancelar tutoría'),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: Colors.red,
-                  minimumSize: const Size.fromHeight(48),
-                ),
+              BotonCancelarTutoria(
+                tutoria: t,
+                servicio: _servicio,
+                onCancelada: (actualizada) => setState(() => _tutoria = actualizada),
               ),
           ],
         ),
       ),
     );
   }
-
-  static const _meses = [
-    'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
-    'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
-  ];
-
-  static String _fecha(DateTime d) =>
-      '${d.day} de ${_meses[d.month - 1]}, '
-      '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
 }
 
 class _Fila extends StatelessWidget {
