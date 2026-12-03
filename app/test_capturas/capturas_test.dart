@@ -143,7 +143,7 @@ void main() {
     addTearDown(t.view.reset);
     await t.pumpWidget(MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: temaSiat(),
+      theme: temaClaro,
       home: MisTutoriasScreen(estudianteId: 1, servicio: _Servicio(() async => [..._datos])),
     ));
     await t.pumpAndSettle();
