@@ -1,0 +1,8 @@
+# Eje 1: colores, estilos y APIs obsoletas
+# commit: 2a57b34 · rama: auditoria-s6 · fecha: 2026-12-03 18:16
+
+lib/tema/tema_app.dart:14:const Color colorSemillaCliente = Color(0xFF910048);
+lib/tema/tema_app.dart:80:        backgroundColor: const Color(0x00000000),
+lib/tema/tema_app.dart:98:      surfaceTintColor: const Color(0x00000000),
+lib/tema/tema_app.dart:108:      surfaceTintColor: const Color(0x00000000),
+lib/widgets/tarjeta_tutoria.dart:97:/// colores sueltos (ningún `Colors.*` ni color fijo escrito a mano).

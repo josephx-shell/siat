@@ -1,0 +1,3 @@
+# Eje 2: medidas fijas y MediaQuery antiguo
+# commit: 389a974 · rama: auditoria-s6 · fecha: 2026-12-03 18:22
+

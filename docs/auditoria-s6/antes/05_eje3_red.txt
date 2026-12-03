@@ -1,0 +1,3 @@
+# Eje 3: pantallas que hablan con la red o Firebase
+# commit: 2a57b34 · rama: auditoria-s6 · fecha: 2026-12-03 18:16
+

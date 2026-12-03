@@ -1,0 +1,8 @@
+# flutter analyze
+# commit: 2a57b34 · rama: auditoria-s6 · fecha: 2026-12-03 18:16
+
+Analyzing app...                                                
+
+  error • The function 'temaSiat' isn't defined. Try importing the library that defines 'temaSiat', correcting the name to the name of an existing function, or defining a function named 'temaSiat' • test_capturas/capturas_test.dart:146:14 • undefined_function
+
+1 issue found. (ran in 2.2s)

@@ -1,0 +1,9 @@
+# Resumen (antes) · commit 2a57b34
+analyze_problemas: 1
+test: 00:04 +30 -1: Some tests failed. +30 -1
+03_eje1_tema: 5
+04_eje2_adaptable: 0
+05_eje3_red: 0
+06_eje4_navegacion: 12
+07_eje5_provider: 0
+09_eje7_sensibles: 1

@@ -1,0 +1,9 @@
+# Resumen (despues) · commit 389a974
+analyze_problemas: 0
+test: 00:03 +37 -1: Some tests failed. +37 -1
+03_eje1_tema: 5
+04_eje2_adaptable: 0
+05_eje3_red: 0
+06_eje4_navegacion: 12
+07_eje5_provider: 4
+09_eje7_sensibles: 1

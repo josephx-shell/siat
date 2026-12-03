@@ -1,0 +1,7 @@
+# Eje 5: uso de Provider
+# commit: 389a974 · rama: auditoria-s6 · fecha: 2026-12-03 18:22
+
+lib/view_models/mis_tutorias_view_model.dart:12:/// se prueba sin red. La pantalla lo escucha con `context.watch` y llama a sus
+lib/view_models/mis_tutorias_view_model.dart:13:/// métodos con `context.read`; no guarda datos ni llama al backend.
+lib/screens/mis_tutorias_screen.dart:79:    final vm = context.read<MisTutoriasViewModel>();
+lib/screens/mis_tutorias_screen.dart:225:    final vm = context.watch<MisTutoriasViewModel>();

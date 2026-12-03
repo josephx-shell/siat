@@ -1,0 +1,9 @@
+# Archivos más grandes (líneas)
+# commit: 389a974 · rama: auditoria-s6 · fecha: 2026-12-03 18:22
+
+     130 lib/widgets/tarjeta_tutoria.dart
+     160 lib/tema/tema_app.dart
+     244 lib/screens/detalle_tutoria_screen.dart
+     275 lib/screens/mis_tutorias_screen.dart
+     388 lib/screens/login_screen.dart
+    1741 total

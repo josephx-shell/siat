@@ -1,0 +1,16 @@
+# Eje 4: navegación antigua y rutas como texto
+# commit: 389a974 · rama: auditoria-s6 · fecha: 2026-12-03 18:22
+
+lib/screens/mis_tutorias_screen.dart:71:  /// `Navigator.push` entrega el objeto por constructor; al volver recibe
+lib/screens/mis_tutorias_screen.dart:82:      actualizada = await Navigator.of(context).push<Tutoria>(
+lib/screens/mis_tutorias_screen.dart:83:        MaterialPageRoute(
+lib/screens/login_screen.dart:98:            onPressed: () => Navigator.of(ctx).pop(false),
+lib/screens/login_screen.dart:102:            onPressed: () => Navigator.of(ctx).pop(true),
+lib/screens/login_screen.dart:146:        final nav = Navigator.of(context);
+lib/screens/detalle_tutoria_screen.dart:43:            onPressed: () => Navigator.of(ctx).pop(false),
+lib/screens/detalle_tutoria_screen.dart:47:            onPressed: () => Navigator.of(ctx).pop(true),
+lib/screens/detalle_tutoria_screen.dart:85:        Navigator.of(context).pop(_tutoria);
+lib/main.dart:38:    Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => pantalla));
+lib/main.dart:45:    Navigator.of(context).pushAndRemoveUntil(
+lib/main.dart:46:      MaterialPageRoute(builder: (_) => const _Inicio()),
+--- context.go/push con texto:

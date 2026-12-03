@@ -1,0 +1,97 @@
+# flutter test
+# commit: 2a57b34 · rama: auditoria-s6 · fecha: 2026-12-03 18:16
+
+00:00 +0: loading /Users/joseph/siat/app/test/tema_contraste_test.dart
+00:00 +0: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
+00:00 +0: /Users/joseph/siat/app/test/tema_contraste_test.dart: contraste WCAG ≥ 4.5 (AA texto normal) en modo claro
+--- modo claro ---
+16.38:1  texto principal (onSurface / surface)
+8.94:1  texto secundario (onSurfaceVariant / surface)
+17.17:1  texto principal en tarjeta (onSurface / surfaceContainerLowest)
+8.07:1  texto secundario en barra/nav (onSurfaceVariant / surfaceContainer)
+9.37:1  texto secundario en campo (onSurfaceVariant / surfaceContainerLowest)
+7.28:1  insignia neutra (onSurfaceVariant / surfaceContainerHighest)
+6.45:1  botón (onPrimary / primary)
+7.22:1  insignia (onPrimaryContainer / primaryContainer)
+7.25:1  insignia (onSecondaryContainer / secondaryContainer)
+7.25:1  navegación activa (onSecondaryContainer / secondaryContainer)
+7.26:1  insignia (onTertiaryContainer / tertiaryContainer)
+6.46:1  botón error (onError / error)
+7.24:1  mensaje error (onErrorContainer / errorContainer)
+6.16:1  texto error (error / surface)
+6.15:1  icono/acento (primary / surface)
+7.71:1  snackbar acción (inversePrimary / inverseSurface)
+11.60:1  snackbar texto (onInverseSurface / inverseSurface)
+00:00 +1: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
+00:00 +1: /Users/joseph/siat/app/test/tema_contraste_test.dart: contraste WCAG ≥ 4.5 (AA texto normal) en modo oscuro
+--- modo oscuro ---
+14.42:1  texto principal (onSurface / surface)
+10.95:1  texto secundario (onSurfaceVariant / surface)
+14.98:1  texto principal en tarjeta (onSurface / surfaceContainerLowest)
+9.69:1  texto secundario en barra/nav (onSurfaceVariant / surfaceContainer)
+11.37:1  texto secundario en campo (onSurfaceVariant / surfaceContainerLowest)
+7.29:1  insignia neutra (onSurfaceVariant / surfaceContainerHighest)
+7.70:1  botón (onPrimary / primary)
+7.22:1  insignia (onPrimaryContainer / primaryContainer)
+7.25:1  insignia (onSecondaryContainer / secondaryContainer)
+7.25:1  navegación activa (onSecondaryContainer / secondaryContainer)
+7.26:1  insignia (onTertiaryContainer / tertiaryContainer)
+7.72:1  botón error (onError / error)
+7.24:1  mensaje error (onErrorContainer / errorContainer)
+10.94:1  texto error (error / surface)
+10.93:1  icono/acento (primary / surface)
+5.01:1  snackbar acción (inversePrimary / inverseSurface)
+10.18:1  snackbar texto (onInverseSurface / inverseSurface)
+00:00 +2: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
+00:00 +3: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
+00:01 +4: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
+00:02 +5: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
+00:02 +6: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
+00:02 +7: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
+00:02 +8: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Mis tutorías (pantalla principal) (1) horizontal, teclado abierto y barras del sistema: sin overflow
+00:02 +9: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Mis tutorías (pantalla principal) (1) horizontal, teclado abierto y barras del sistema: sin overflow
+00:02 +10: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Mis tutorías (pantalla principal) (1) horizontal, teclado abierto y barras del sistema: sin overflow
+00:02 +11: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Mis tutorías (pantalla principal) (1) horizontal, teclado abierto y barras del sistema: sin overflow
+00:03 +12: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Mis tutorías (pantalla principal) (1) horizontal, teclado abierto y barras del sistema: sin overflow
+00:03 +13: /Users/joseph/siat/app/test/login_screen_test.dart: inicia sesión como estudiante y guarda la sesión
+00:03 +14: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: cancelar y volver con el gesto del sistema también
+00:03 +15: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: cancelar y volver con el gesto del sistema también
+00:03 +16: /Users/joseph/siat/app/test/login_screen_test.dart: PopScope: con cambios sin enviar pide confirmación
+00:03 +17: /Users/joseph/siat/app/test/login_screen_test.dart: PopScope: con cambios sin enviar pide confirmación
+00:03 +18: /Users/joseph/siat/app/test/login_screen_test.dart: PopScope: con cambios sin enviar pide confirmación
+00:03 +19: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: girar el teléfono conserva el cambio
+00:03 +20: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: girar el teléfono conserva el cambio
+00:03 +21: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Mis tutorías (pantalla principal) adaptable NO pierde el estado al cambiar de tamaño ni de tema
+00:03 +22: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Mis tutorías (pantalla principal) adaptable NO pierde el estado al cambiar de tamaño ni de tema
+00:03 +23: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Detalle de la tutoría (1) horizontal: contenido desplazable, sin overflow
+00:04 +24: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Detalle de la tutoría (2) letra al máximo (200 %): sin recortes
+00:04 +25: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Detalle de la tutoría (4) LayoutBuilder: dos columnas desde 840 px de ESPACIO DEL WIDGET
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: true
+  Actual: <false>
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///Users/joseph/siat/app/test/gpe_s6_robustez_test.dart:178:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+This was caught by the test expectation on the following line:
+  file:///Users/joseph/siat/app/test/gpe_s6_robustez_test.dart line 178
+The test description was:
+  (4) LayoutBuilder: dos columnas desde 840 px de ESPACIO DEL WIDGET
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +25 -1: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Detalle de la tutoría (4) LayoutBuilder: dos columnas desde 840 px de ESPACIO DEL WIDGET [E]
+  Test failed. See exception logs above.
+  The test description was: (4) LayoutBuilder: dos columnas desde 840 px de ESPACIO DEL WIDGET
+00:04 +25 -1: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Login (E1) (1) horizontal + teclado abierto: el formulario se desplaza
+00:04 +26 -1: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Login (E1) (2) letra al máximo: sin desbordes
+00:04 +27 -1: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Login (E1) (3) SafeArea completa en el body
+00:04 +28 -1: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: En construcción robusta en horizontal + letra al máximo + oscuro
+00:04 +29 -1: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Modo oscuro (quick settings): nada se pierde en pantalla alternar ThemeMode no reinicia el estado
+00:04 +30 -1: Some tests failed.
+Failing tests:
+  /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Detalle de la tutoría (4) LayoutBuilder: dos columnas desde 840 px de ESPACIO DEL WIDGET
