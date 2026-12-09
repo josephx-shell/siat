@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/tutoria.dart';
+import '../repositories/solicitud_repository.dart';
 import '../repositories/tutoria_repository.dart';
 import '../services/tutoria_service.dart';
 import '../view_models/mis_tutorias_view_model.dart';
 import '../widgets/estados_vista.dart';
 import '../widgets/tarjeta_tutoria.dart';
 import 'detalle_tutoria_screen.dart';
+import 'solicitar_tutoria_screen.dart';
 
 /// Pantalla principal · "Mis tutorías" del estudiante (GPE S6: adaptable).
 ///
@@ -20,12 +22,14 @@ import 'detalle_tutoria_screen.dart';
 class MisTutoriasScreen extends StatelessWidget {
   final int estudianteId;
   final TutoriaRepository? servicio;
+  final SolicitudRepository? solicitudes;
   final VoidCallback? alCerrarSesion;
 
   const MisTutoriasScreen({
     super.key,
     required this.estudianteId,
     this.servicio,
+    this.solicitudes,
     this.alCerrarSesion,
   });
 
@@ -36,15 +40,21 @@ class MisTutoriasScreen extends StatelessWidget {
         repositorio: servicio ?? TutoriaService(),
         estudianteId: estudianteId,
       )..cargar(),
-      child: _MisTutoriasVista(alCerrarSesion: alCerrarSesion),
+      child: _MisTutoriasVista(
+        estudianteId: estudianteId,
+        solicitudes: solicitudes,
+        alCerrarSesion: alCerrarSesion,
+      ),
     );
   }
 }
 
 class _MisTutoriasVista extends StatefulWidget {
+  final int estudianteId;
+  final SolicitudRepository? solicitudes;
   final VoidCallback? alCerrarSesion;
 
-  const _MisTutoriasVista({this.alCerrarSesion});
+  const _MisTutoriasVista({required this.estudianteId, this.solicitudes, this.alCerrarSesion});
 
   @override
   State<_MisTutoriasVista> createState() => _MisTutoriasVistaState();
@@ -98,6 +108,25 @@ class _MisTutoriasVistaState extends State<_MisTutoriasVista> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('Tutoría de ${cambiada.materia} ${cambiada.estado.toLowerCase()}')),
     );
+  }
+
+  /// HU-03 · Abre «Solicitar tutoría»; si vuelve con una tutoría, la agrega
+  /// arriba en la lista y avisa con un SnackBar.
+  Future<void> _solicitar() async {
+    final vm = context.read<MisTutoriasViewModel>();
+    final creada = await Navigator.of(context).push<Tutoria>(
+      MaterialPageRoute(
+        builder: (_) => SolicitarTutoriaScreen(
+          estudianteId: widget.estudianteId,
+          repositorio: widget.solicitudes,
+        ),
+      ),
+    );
+    if (!mounted || creada == null) return;
+    vm.agregar(creada);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text('Solicitud enviada. ${creada.materia} queda pendiente de que el docente la acepte.'),
+    ));
   }
 
   @override
@@ -181,6 +210,14 @@ class _MisTutoriasVistaState extends State<_MisTutoriasVista> {
       ],
     );
 
+    final boton = _destino == 0
+        ? FloatingActionButton.extended(
+            onPressed: _solicitar,
+            icon: const Icon(Icons.add),
+            label: const Text('Solicitar tutoría'),
+          )
+        : null;
+
     // GPE S6 · robustez: SafeArea en el `body`. Nada queda debajo de la
     // barra de estado, la barra de navegación del sistema, la muesca o el
     // área segura de pantallas con esquinas redondeadas. (Android 15+
@@ -188,6 +225,7 @@ class _MisTutoriasVistaState extends State<_MisTutoriasVista> {
     if (navegacionAmplia) {
       return Scaffold(
         appBar: appBar,
+        floatingActionButton: boton,
         body: SafeArea(
           child: Row(
             children: [
@@ -210,6 +248,7 @@ class _MisTutoriasVistaState extends State<_MisTutoriasVista> {
 
     return Scaffold(
       appBar: appBar,
+      floatingActionButton: boton,
       body: SafeArea(child: contenido),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _destino,
@@ -233,7 +272,7 @@ class _MisTutoriasVistaState extends State<_MisTutoriasVista> {
           // ListView: con letra al máximo, horizontal o teclado abierto el
           // contenido se desplaza; nada queda recortado ni desbordado.
           child: ListView.builder(
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: const EdgeInsets.only(top: 8, bottom: 88),
             itemCount: tutorias.length,
             itemBuilder: (_, i) => TarjetaTutoria(
               tutoria: tutorias[i],

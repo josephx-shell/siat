@@ -45,6 +45,13 @@ class MisTutoriasViewModel extends ChangeNotifier {
     _avisar();
   }
 
+  /// Agrega arriba la tutoría que el estudiante acaba de solicitar.
+  void agregar(Tutoria nueva) {
+    _tutorias = [nueva, ..._tutorias];
+    _estado = EstadoCarga.listo;
+    _avisar();
+  }
+
   /// La respuesta puede llegar después de cerrar la pantalla.
   void _avisar() {
     if (!_eliminado) notifyListeners();

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 /// Estado 1: mientras se consulta la API. GPE S6: roles + textTheme, scroll.
 class EstadoCargando extends StatelessWidget {
-  const EstadoCargando({super.key});
+  final String mensaje;
+
+  const EstadoCargando({super.key, this.mensaje = 'Cargando tus tutorías…'});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +16,7 @@ class EstadoCargando extends StatelessWidget {
           children: [
             const CircularProgressIndicator(),
             const SizedBox(height: 16),
-            Text('Cargando tus tutorías…',
+            Text(mensaje,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
           ],
         ),
@@ -55,16 +57,23 @@ class EstadoError extends StatelessWidget {
 /// Estado 3: la API respondió bien pero sin tutorías (Figma: «Estudiante sin tutorías»).
 class EstadoVacio extends StatelessWidget {
   final VoidCallback onRecargar;
+  final String titulo;
+  final String detalle;
 
-  const EstadoVacio({super.key, required this.onRecargar});
+  const EstadoVacio({
+    super.key,
+    required this.onRecargar,
+    this.titulo = 'Aún no tienes tutorías programadas',
+    this.detalle = 'Cuando solicites una, verás aquí la fecha y el lugar.',
+  });
 
   @override
   Widget build(BuildContext context) {
     return _Centrado(
       icono: Icons.event_available,
       color: Theme.of(context).colorScheme.primary,
-      titulo: 'Aún no tienes tutorías programadas',
-      detalle: 'Cuando solicites una, verás aquí la fecha y el lugar.',
+      titulo: titulo,
+      detalle: detalle,
       accion: OutlinedButton(onPressed: onRecargar, child: const Text('Actualizar')),
     );
   }
