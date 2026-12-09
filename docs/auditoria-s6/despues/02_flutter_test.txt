@@ -1,13 +1,13 @@
 # flutter test
-# commit: 389a974 · rama: auditoria-s6 · fecha: 2026-12-03 18:22
+# commit: 4d9877b · rama: auditoria-s6 · fecha: 2026-12-09 13:35
 
 00:00 +0: loading /Users/joseph/siat/app/test/tema_contraste_test.dart
-00:00 +0: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
-00:00 +1: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
-00:00 +2: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
-00:00 +3: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
-00:00 +4: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
-00:00 +5: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
+00:00 +0: /Users/joseph/siat/app/test/mis_tutorias_view_model_test.dart: cargar: pasa de cargando a listo y avisa a la vista
+00:00 +1: /Users/joseph/siat/app/test/mis_tutorias_view_model_test.dart: cargar: si el repositorio falla, el estado es error
+00:00 +2: /Users/joseph/siat/app/test/mis_tutorias_view_model_test.dart: reintentar después de un error vuelve a pedir la lista
+00:00 +3: /Users/joseph/siat/app/test/mis_tutorias_view_model_test.dart: reemplazar: la tutoría cancelada llega a la lista
+00:00 +4: /Users/joseph/siat/app/test/mis_tutorias_view_model_test.dart: reemplazar un id que no está no cambia nada ni avisa
+00:00 +5: /Users/joseph/siat/app/test/mis_tutorias_view_model_test.dart: la respuesta que llega tras cerrar la pantalla no da error
 00:00 +6: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
 00:00 +6: /Users/joseph/siat/app/test/tema_contraste_test.dart: contraste WCAG ≥ 4.5 (AA texto normal) en modo claro
 --- modo claro ---
@@ -50,56 +50,32 @@
 10.18:1  snackbar texto (onInverseSurface / inverseSurface)
 00:00 +8: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
 00:00 +9: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
-00:01 +10: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
-00:01 +11: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
-00:01 +12: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
-00:01 +13: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
-00:01 +14: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
+00:00 +10: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
+00:00 +11: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: doble toque rápido abre un solo detalle
+00:00 +12: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
+00:00 +13: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
+00:00 +14: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
 00:01 +15: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
-00:01 +16: /Users/joseph/siat/app/test/login_screen_test.dart: muestra los textos del diseño E1
+00:01 +16: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Mis tutorías (pantalla principal) (1) horizontal, teclado abierto y barras del sistema: sin overflow
 00:01 +17: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Mis tutorías (pantalla principal) (1) horizontal, teclado abierto y barras del sistema: sin overflow
-00:01 +18: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: girar el teléfono conserva el cambio
-00:01 +19: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: girar el teléfono conserva el cambio
+00:01 +18: /Users/joseph/siat/app/test/login_screen_test.dart: valida el correo institucional antes de llamar al backend
+00:01 +19: /Users/joseph/siat/app/test/login_screen_test.dart: valida el correo institucional antes de llamar al backend
 00:01 +20: /Users/joseph/siat/app/test/login_screen_test.dart: valida el correo institucional antes de llamar al backend
-00:02 +21: /Users/joseph/siat/app/test/login_screen_test.dart: valida el correo institucional antes de llamar al backend
-00:02 +22: /Users/joseph/siat/app/test/login_screen_test.dart: valida el correo institucional antes de llamar al backend
-00:02 +23: /Users/joseph/siat/app/test/login_screen_test.dart: valida el correo institucional antes de llamar al backend
-00:02 +24: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Mis tutorías (pantalla principal) adaptable NO pierde el estado al cambiar de tamaño ni de tema
-00:02 +25: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Mis tutorías (pantalla principal) adaptable NO pierde el estado al cambiar de tamaño ni de tema
-00:02 +26: /Users/joseph/siat/app/test/login_screen_test.dart: inicia sesión como estudiante y guarda la sesión
-00:02 +27: /Users/joseph/siat/app/test/login_screen_test.dart: inicia sesión como estudiante y guarda la sesión
-00:02 +28: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Detalle de la tutoría (2) letra al máximo (200 %): sin recortes
-00:02 +29: /Users/joseph/siat/app/test/login_screen_test.dart: PopScope: con cambios sin enviar pide confirmación
-00:02 +29: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Detalle de la tutoría (4) LayoutBuilder: dos columnas desde 840 px de ESPACIO DEL WIDGET
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: true
-  Actual: <false>
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure>.<anonymous closure> (file:///Users/joseph/siat/app/test/gpe_s6_robustez_test.dart:178:7)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-This was caught by the test expectation on the following line:
-  file:///Users/joseph/siat/app/test/gpe_s6_robustez_test.dart line 178
-The test description was:
-  (4) LayoutBuilder: dos columnas desde 840 px de ESPACIO DEL WIDGET
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:02 +29 -1: /Users/joseph/siat/app/test/login_screen_test.dart: PopScope: con cambios sin enviar pide confirmación
-00:02 +30 -1: /Users/joseph/siat/app/test/login_screen_test.dart: el botón «Soy tutor» entra con la cuenta de demostración
-00:02 +30 -1: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Detalle de la tutoría (4) LayoutBuilder: dos columnas desde 840 px de ESPACIO DEL WIDGET [E]
-  Test failed. See exception logs above.
-  The test description was: (4) LayoutBuilder: dos columnas desde 840 px de ESPACIO DEL WIDGET
-00:02 +31 -1: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Login (E1) (1) horizontal + teclado abierto: el formulario se desplaza
-00:02 +32 -1: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Login (E1) (1) horizontal + teclado abierto: el formulario se desplaza
-00:03 +33 -1: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Login (E1) (2) letra al máximo: sin desbordes
-00:03 +34 -1: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Login (E1) (3) SafeArea completa en el body
-00:03 +35 -1: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: En construcción robusta en horizontal + letra al máximo + oscuro
-00:03 +36 -1: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Modo oscuro (quick settings): nada se pierde en pantalla alternar ThemeMode no reinicia el estado
-00:03 +37 -1: Some tests failed.
-Failing tests:
-  /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Detalle de la tutoría (4) LayoutBuilder: dos columnas desde 840 px de ESPACIO DEL WIDGET
+00:01 +21: /Users/joseph/siat/app/test/login_screen_test.dart: valida el correo institucional antes de llamar al backend
+00:01 +22: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: salir antes de que responda la API no da error
+00:01 +23: /Users/joseph/siat/app/test/navegacion_detalle_test.dart: salir antes de que responda la API no da error
+00:01 +24: /Users/joseph/siat/app/test/login_screen_test.dart: muestra el error si la contraseña es incorrecta
+00:01 +25: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Mis tutorías (pantalla principal) adaptable NO pierde el estado al cambiar de tamaño ni de tema
+00:01 +26: /Users/joseph/siat/app/test/login_screen_test.dart: inicia sesión como estudiante y guarda la sesión
+00:01 +27: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Detalle de la tutoría (1) horizontal: contenido desplazable, sin overflow
+00:01 +28: /Users/joseph/siat/app/test/login_screen_test.dart: PopScope: con cambios sin enviar pide confirmación
+00:01 +29: /Users/joseph/siat/app/test/login_screen_test.dart: PopScope: con cambios sin enviar pide confirmación
+00:01 +30: /Users/joseph/siat/app/test/login_screen_test.dart: PopScope: con cambios sin enviar pide confirmación
+00:01 +31: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Login (E1) (1) horizontal + teclado abierto: el formulario se desplaza
+00:01 +32: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Login (E1) (1) horizontal + teclado abierto: el formulario se desplaza
+00:01 +33: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Login (E1) (1) horizontal + teclado abierto: el formulario se desplaza
+00:02 +34: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Login (E1) (2) letra al máximo: sin desbordes
+00:02 +35: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Login (E1) (3) SafeArea completa en el body
+00:02 +36: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: En construcción robusta en horizontal + letra al máximo + oscuro
+00:02 +37: /Users/joseph/siat/app/test/gpe_s6_robustez_test.dart: Modo oscuro (quick settings): nada se pierde en pantalla alternar ThemeMode no reinicia el estado
+00:02 +38: All tests passed!

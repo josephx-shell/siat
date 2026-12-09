@@ -1,5 +1,5 @@
 # Eje 4: navegación antigua y rutas como texto
-# commit: 389a974 · rama: auditoria-s6 · fecha: 2026-12-03 18:22
+# commit: 4d9877b · rama: auditoria-s6 · fecha: 2026-12-09 13:35
 
 lib/screens/mis_tutorias_screen.dart:71:  /// `Navigator.push` entrega el objeto por constructor; al volver recibe
 lib/screens/mis_tutorias_screen.dart:82:      actualizada = await Navigator.of(context).push<Tutoria>(

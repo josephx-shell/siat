@@ -1,4 +1,4 @@
 # Eje 7: datos sensibles
-# commit: 389a974 · rama: auditoria-s6 · fecha: 2026-12-03 18:22
+# commit: 4d9877b · rama: auditoria-s6 · fecha: 2026-12-09 13:35
 
 lib/screens/login_screen.dart:200:                    autofillHints: const [AutofillHints.password],

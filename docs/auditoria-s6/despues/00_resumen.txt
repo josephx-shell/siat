@@ -1,6 +1,6 @@
-# Resumen (despues) · commit 389a974
+# Resumen (despues) · commit 4d9877b
 analyze_problemas: 0
-test: 00:03 +37 -1: Some tests failed. +37 -1
+test: 00:02 +38: All tests passed! +38
 03_eje1_tema: 5
 04_eje2_adaptable: 0
 05_eje3_red: 0

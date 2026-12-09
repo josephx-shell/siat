@@ -1,5 +1,5 @@
 # Eje 1: colores, estilos y APIs obsoletas
-# commit: 389a974 · rama: auditoria-s6 · fecha: 2026-12-03 18:22
+# commit: 4d9877b · rama: auditoria-s6 · fecha: 2026-12-09 13:35
 
 lib/tema/tema_app.dart:14:const Color colorSemillaCliente = Color(0xFF910048);
 lib/tema/tema_app.dart:80:        backgroundColor: const Color(0x00000000),

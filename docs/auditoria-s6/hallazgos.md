@@ -1,7 +1,7 @@
 # Pasos 3 y 4 · Hallazgos verificados
 
 - **Commit auditado ("antes"):** `2a57b34` (rama `auditoria-s6`, incluye la rama de Angel).
-- **Commit después de las correcciones:** `389a974`.
+- **Commit después de las correcciones:** `4d9877b`.
 - **Reporte de la IA sin verificar:** [`reporte_ia_joseph.md`](reporte_ia_joseph.md).
 
 Cada hallazgo de la IA se comprobó en el código o con un comando.
@@ -45,7 +45,7 @@ Cada hallazgo de la IA se comprobó en el código o con un comando.
 |---|---|---|---|---|---|---|---|---|
 | H1 | 7 Datos sensibles | **Alta** | `login_screen.dart:11-12`: `_claveDemo = 'siat2026'` | El acceso «Soy tutor» se hizo rápido para la demo y la clave quedó en el código. | `CuentaDemo.desdeEntorno()` con `--dart-define`; sin ella el botón no aparece. | `grep -rn siat2026 app/lib` → 0. Prueba «sin --dart-define no aparece Soy tutor». | Joseph | #1 · `68027ce` |
 | H2 | 6 Pruebas | Media | `flutter analyze`: 1 error en `capturas_test.dart:146` | `temaSiat()` se renombró a `temaClaro` y no se actualizó el generador. | Usar `temaClaro`. | `flutter analyze` → *No issues found*. | Joseph | #2 · `24f4ba5` |
-| H3 | 6 Pruebas | Media | `flutter test`: `+30 -1`, `gpe_s6_robustez_test.dart:178` | El encabezado del detalle pasó de `Row` a `Column` y la aserción no se cambió. | Corregir la aserción para que coincida con su comentario. | `flutter test` sin fallos. | **Angel** | #3 · pendiente |
+| H3 | 6 Pruebas | Media | `flutter test`: `+30 -1`, `gpe_s6_robustez_test.dart:178` | El encabezado del detalle pasó de `Row` a `Column` y la aserción no se cambió. | Corregir la aserción para que coincida con su comentario. | `flutter test`: +38, todas pasan. | Joseph | #3 · `4d9877b` |
 | H4 | 3 Arquitectura | Media | `mis_tutorias_screen.dart:29, 63-66`: la pantalla crea `TutoriaService` y guarda la lista | No había capa de repositorio ni view model. | `TutoriaRepository` + `MisTutoriasViewModel extends ChangeNotifier`. | Grep del eje 5: de 0 a 4 líneas. Suite verde salvo H3. | Joseph | #4 · `b029cb2` |
 | H5 | 5 Estado | Media | Grep del eje 5 = 0: la lista vivía en un `State` con `FutureBuilder` | Lo mismo que H4. | `ChangeNotifierProvider` + `context.watch` / `context.read`. | Misma verificación que H4. | Joseph | #4 · `b029cb2` |
 | H6 | 6 Pruebas | Media | `grep -r ViewModel test/` vacío | Solo había pruebas de widgets. | `test/mis_tutorias_view_model_test.dart`, 6 pruebas con `_RepositorioFalso`. | `flutter test` de `+30` a `+37`. | Joseph | #5 · `389a974` |
