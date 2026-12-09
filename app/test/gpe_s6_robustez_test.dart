@@ -174,16 +174,20 @@ void main() {
       _condiciones(tester, tamano: const Size(700, 800));
       await tester.pumpWidget(_app(pantalla()));
       await tester.pumpAndSettle();
+      // Dos columnas = una Row con dos Expanded (datos | acciones).
+      bool dosColumnas() => tester
+          .widgetList<Row>(find.byType(Row))
+          .any((r) => r.children.whereType<Expanded>().length == 2);
+
       // 700 < 840 → una columna
-      expect(find.byType(Row).evaluate().any((e) => e.size != null), isTrue);
+      expect(dosColumnas(), isFalse);
       expect(tester.takeException(), isNull);
 
       tester.view.physicalSize = const Size(1200, 800);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      // En ventana ancha existe un Row de dos Expanded (dos columnas).
-      final filas = tester.widgetList<Row>(find.byType(Row)).toList();
-      expect(filas.any((r) => r.children.length == 3), isTrue); // Expanded | SizedBox | Expanded
+      // 1200 ≥ 840 → dos columnas
+      expect(dosColumnas(), isTrue);
     });
   });
 
